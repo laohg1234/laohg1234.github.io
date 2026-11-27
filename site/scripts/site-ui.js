@@ -66,6 +66,7 @@
     });
     window.FlavorUI = { openDialog, closeDialog, announce };
 
+    const onHome = document.body.classList.contains("home-page");
     const nav = document.querySelector(".nav-inner");
     if (nav) {
         const destinations = [
@@ -79,13 +80,19 @@
         const launch = document.createElement("button");
         launch.className = "quick-launch";
         launch.type = "button";
-        launch.setAttribute("aria-label", "打开快捷导航，快捷键 Ctrl 或 Command 加 K");
-        launch.innerHTML = '<span aria-hidden="true">⌘ K</span>';
+        launch.setAttribute("aria-label", onHome ? "打开快捷导航" : "打开快捷导航，快捷键 Ctrl 或 Command 加 K");
+        if (onHome) {
+            launch.title = "快捷导航";
+            launch.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
+        }
+        launch.innerHTML = onHome ? icon("search") : '<span aria-hidden="true">⌘ K</span>';
         nav.append(launch);
         const dialog = document.createElement("dialog");
         dialog.className = "modal quick-dialog";
         dialog.setAttribute("aria-labelledby", "quick-title");
-        dialog.innerHTML = `<div class="modal-card"><button class="modal-close" type="button" aria-label="关闭快捷导航">×</button><p class="modal-kicker">A SHORTCUT TO SOMEWHERE</p><h2 id="quick-title">想去哪里？</h2><label class="quick-search">${icon("search")}<input type="search" placeholder="搜索页面或工具" aria-label="搜索快捷导航" autocomplete="off"></label><div class="quick-list">${destinations.map(([name,title,description,url])=>`<a href="${url}">${icon(name)}<span>${title}<small>${description}</small></span><span aria-hidden="true">↗</span></a>`).join("")}</div><p class="quick-empty" hidden>这里还没有这个入口，换个词试试。</p><p class="quick-help">↑ ↓ 选择 · Enter 前往 · Esc 关闭</p></div>`;
+        const kicker = onHome ? "" : '<p class="modal-kicker">A SHORTCUT TO SOMEWHERE</p>';
+        const help = onHome ? "" : '<p class="quick-help">↑ ↓ 选择 · Enter 前往 · Esc 关闭</p>';
+        dialog.innerHTML = `<div class="modal-card"><button class="modal-close" type="button" aria-label="关闭快捷导航">×</button>${kicker}<h2 id="quick-title">${onHome ? "快捷导航" : "想去哪里？"}</h2><label class="quick-search">${icon("search")}${onHome ? '<span class="project-search-label">搜索</span>' : ""}<input type="search" placeholder="${onHome ? "例如 游戏大厅" : "搜索页面或工具"}" aria-label="搜索快捷导航" autocomplete="off"></label><div class="quick-list">${destinations.map(([name,title,description,url])=>`<a href="${url}">${icon(name)}<span>${title}${!onHome || name === "audio" ? `<small>${onHome ? "音频可视化工具" : description}</small>` : ""}</span><span aria-hidden="true">↗</span></a>`).join("")}</div><p class="quick-empty" hidden>${onHome ? "没有匹配的页面。试试其他关键词。" : "这里还没有这个入口，换个词试试。"}</p>${help}</div>`;
         document.body.append(dialog);
         wireDialog(dialog);
         const search = dialog.querySelector("input");
@@ -99,7 +106,10 @@
         });
         search.addEventListener("input", () => {
             const query = search.value.trim().toLocaleLowerCase();
-            links.forEach(link => { link.hidden = !link.textContent.toLocaleLowerCase().includes(query); });
+            links.forEach((link, index) => {
+                const searchText = onHome ? `${link.textContent} ${destinations[index][2]}` : link.textContent;
+                link.hidden = !searchText.toLocaleLowerCase().includes(query);
+            });
             dialog.querySelector(".quick-empty").hidden = links.some(link => !link.hidden);
         });
         dialog.addEventListener("keydown", event => {
@@ -126,7 +136,8 @@
     if (footer) {
         const signature = document.createElement("div");
         signature.className = "shell footer-signature";
-        signature.innerHTML = '<div class="footer-wordmark">Flavor<span>Studio.</span></div><div><p>好点子，还在生长。</p><a href="./studio">和我们一起，把想法做出来 ↗</a></div>';
+        signature.innerHTML = '<div class="footer-wordmark">Flavor<span>Studio.</span></div>' +
+            (onHome ? "" : '<div><p>好点子，还在生长。</p><a href="./studio">和我们一起，把想法做出来 ↗</a></div>');
         footer.before(signature);
     }
     const topButton = document.createElement("button");

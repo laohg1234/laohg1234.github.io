@@ -7,8 +7,9 @@
     const versionLabel = document.querySelector("#versionLabel");
     versionButton.addEventListener("click", async () => {
         versionButton.disabled = true;
-        versionLabel.textContent = "正在查询";
-        versionValue.textContent = "…";
+        versionLabel.textContent = "";
+        versionValue.textContent = "";
+        const waiting = setTimeout(() => { versionLabel.textContent = "正在查询版本…"; }, 400);
         try {
             const response = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -18,9 +19,11 @@
             versionLabel.textContent = "当前版本";
             versionValue.textContent = version;
         } catch {
-            versionLabel.textContent = "查询失败，点击重试";
-            versionValue.textContent = "重试";
-        } finally { versionButton.disabled = false; }
+            versionLabel.textContent = "没查到版本";
+        } finally {
+            clearTimeout(waiting);
+            versionButton.disabled = false;
+        }
     });
     const search = document.querySelector("#projectSearch");
     const filters = [...document.querySelectorAll("[data-project-filter]")];
@@ -41,11 +44,15 @@
         let visible = 0;
         for (const project of projects) {
             const categoryMatches = activeFilter === "all" || project.dataset.projectCategory === activeFilter;
-            const textMatches = project.textContent.toLocaleLowerCase().includes(query);
+            const terms = project.textContent + " " + (project.dataset.projectKeywords || "");
+            const textMatches = terms.toLocaleLowerCase().includes(query);
             project.hidden = !(categoryMatches && textMatches);
             if (!project.hidden) visible++;
         }
-        count.textContent = `${visible} 个入口`;
+        count.textContent = (query || activeFilter !== "all") && visible ? `${visible} 个结果` : "";
+        empty.textContent = activeFilter === "all"
+            ? "没有找到匹配的项目。试试其他关键词。"
+            : "这个分类没有匹配的项目。试试切换到「全部」。";
         empty.hidden = visible > 0;
     }
     filters.forEach((button) => button.addEventListener("click", () => {
@@ -96,11 +103,11 @@
         copyRedeem.disabled = true;
         try {
             await navigator.clipboard.writeText(redeemCode.value);
-            redeemStatus.textContent = "已复制兑换码，去物资乱斗的兑换中心领取吧。";
+            redeemStatus.textContent = "兑换码已复制";
         } catch {
             redeemCode.focus();
             redeemCode.select();
-            redeemStatus.textContent = "兑换码已选中，请长按或按 Ctrl+C 复制。";
+            redeemStatus.textContent = "自动复制失败，兑换码已选中，可以手动复制。";
         } finally { copyRedeem.disabled = false; }
     });
     document.addEventListener("keydown", (event) => {
