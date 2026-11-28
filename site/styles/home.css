@@ -1,3 +1,8 @@
+.browser-notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 4px 0 8px; border-bottom: 1px solid var(--line); font-size: 12px; }
+.browser-notice strong { font-size: 13px; font-weight: 650; }
+.browser-notice p { color: var(--muted); }
+.browser-notice button { display: grid; flex: 0 0 44px; min-height: 44px; padding: 0; place-items: center; border: 0; border-radius: 8px; color: var(--muted); background: transparent; }
+.browser-notice button:hover { color: var(--accent); background: var(--accent-soft); }
 .home-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-block: 48px 44px; }
 .hero-copy { min-width: 0; }
 .home-hero h1 { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin-top: 19px; font-weight: 650; line-height: 1.3; }

@@ -1,5 +1,26 @@
 (() => {
     "use strict";
+    const userAgent = navigator.userAgent;
+    const inAppBrowser = /\bMicroMessenger\//i.test(userAgent) ? "微信"
+        : /(?:^|[\s;(])QQ\/\d/i.test(userAgent) ? "QQ" : "";
+    if (inAppBrowser) {
+        const notice = document.querySelector("#browserNotice");
+        const dismissalKey = "flavor-home-browser-notice-closed";
+        let dismissed = false;
+        try { dismissed = sessionStorage.getItem(dismissalKey) === inAppBrowser; }
+        catch { /* Storage can be blocked inside a webview. */ }
+        if (!dismissed) {
+            document.querySelector("#browserNoticeTitle").textContent = `当前在 ${inAppBrowser} 内打开`;
+            notice.hidden = false;
+            document.querySelector("#dismissBrowserNotice").addEventListener("click", () => {
+                const restoreFocus = notice.contains(document.activeElement);
+                notice.hidden = true;
+                if (restoreFocus) document.querySelector(".hero-actions a").focus({ preventScroll: true });
+                try { sessionStorage.setItem(dismissalKey, inAppBrowser); }
+                catch { /* Closing the notice does not require storage. */ }
+            });
+        }
+    }
     const greetings = ["泥嚎！", "Hello!", "안녕하세요!", "Bonjour!", "Hallo!", "Привет!", "こんにちは!", "مرحبا!", "Hej!", "呦吼吼吼吼吼", "Olá!", "Ciao!", "Γεια σου!", "สวัสดี!"];
     document.querySelector("#greeting").textContent = greetings[Math.floor(Math.random() * greetings.length)];
     const versionButton = document.querySelector("#versionButton");
