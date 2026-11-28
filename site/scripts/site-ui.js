@@ -29,13 +29,13 @@
     const icon = name => `<svg class="ui-icon" aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
     document.querySelectorAll("[data-icon]").forEach(element => { element.innerHTML = icon(element.dataset.icon); });
 
-    function announce(message) {
+    function announce(message, container = document.body) {
         if (!statusElement) {
             statusElement = document.createElement("div");
             statusElement.className = "copy-status";
             statusElement.setAttribute("role", "status");
-            document.body.append(statusElement);
         }
+        if (statusElement.parentElement !== container) container.append(statusElement);
         clearTimeout(statusTimer);
         statusElement.hidden = false;
         statusElement.textContent = message;
@@ -61,8 +61,9 @@
         const button = event.target.closest("[data-copy]");
         if (!button) return;
         const value = button.dataset.copy;
-        try { await navigator.clipboard.writeText(value); announce(`已复制：${value}`); }
-        catch { announce(`QQ 号：${value}，可选中号码复制`); }
+        const container = button.closest("dialog[open]") || document.body;
+        try { await navigator.clipboard.writeText(value); announce("QQ 号已复制", container); }
+        catch { announce(`没能复制。可在 QQ 中搜索 ${value}。`, container); }
     });
     window.FlavorUI = { openDialog, closeDialog, announce };
 
@@ -70,29 +71,31 @@
     const nav = document.querySelector(".nav-inner");
     if (nav) {
         const destinations = [
-            ["home", "个人主页", "黄瓜 LaHG 的一小片互联网", "./"],
+            ["home", "个人主页", "黄瓜 LaHG", "./"],
             ["studio", "黄瓜味工作室", "游戏、音乐、影像与 FlavorSERV", "./studio"],
             ["code", "软件与工具", "软件、实验和下载", "./app"],
             ["game", "游戏大厅", "经典小游戏与 FlavorWebGames 4.0", "./game"],
             ["audio", "FLAudioViz", "音频可视化制作工具", "./flaudioviz/"],
-            ["heart", "赞助中心", "给创作一点继续生长的力量", "./sponsor"],
+            ["heart", "赞助中心", "支付宝 微信支付 黄瓜味CFS", "./sponsor"],
         ];
         const launch = document.createElement("button");
         launch.className = "quick-launch";
         launch.type = "button";
-        launch.setAttribute("aria-label", onHome ? "打开快捷导航" : "打开快捷导航，快捷键 Ctrl 或 Command 加 K");
-        if (onHome) {
-            launch.title = "快捷导航";
-            launch.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
-        }
-        launch.innerHTML = onHome ? icon("search") : '<span aria-hidden="true">⌘ K</span>';
+        launch.setAttribute("aria-label", "打开快捷导航");
+        launch.title = "快捷导航";
+        launch.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
+        launch.innerHTML = icon("search");
         nav.append(launch);
         const dialog = document.createElement("dialog");
         dialog.className = "modal quick-dialog";
         dialog.setAttribute("aria-labelledby", "quick-title");
-        const kicker = onHome ? "" : '<p class="modal-kicker">A SHORTCUT TO SOMEWHERE</p>';
-        const help = onHome ? "" : '<p class="quick-help">↑ ↓ 选择 · Enter 前往 · Esc 关闭</p>';
-        dialog.innerHTML = `<div class="modal-card"><button class="modal-close" type="button" aria-label="关闭快捷导航">×</button>${kicker}<h2 id="quick-title">${onHome ? "快捷导航" : "想去哪里？"}</h2><label class="quick-search">${icon("search")}${onHome ? '<span class="project-search-label">搜索</span>' : ""}<input type="search" placeholder="${onHome ? "例如 游戏大厅" : "搜索页面或工具"}" aria-label="搜索快捷导航" autocomplete="off"></label><div class="quick-list">${destinations.map(([name,title,description,url])=>`<a href="${url}">${icon(name)}<span>${title}${!onHome || name === "audio" ? `<small>${onHome ? "音频可视化工具" : description}</small>` : ""}</span><span aria-hidden="true">↗</span></a>`).join("")}</div><p class="quick-empty" hidden>${onHome ? "没有匹配的页面。试试其他关键词。" : "这里还没有这个入口，换个词试试。"}</p>${help}</div>`;
+        dialog.innerHTML = `<div class="modal-card">
+            <button class="modal-close" type="button" aria-label="关闭快捷导航">×</button>
+            <h2 id="quick-title">快捷导航</h2>
+            <label class="quick-search">${icon("search")}<span class="quick-search-label">搜索</span><input type="search" placeholder="例如 游戏大厅" aria-label="搜索快捷导航" autocomplete="off"></label>
+            <div class="quick-list">${destinations.map(([name, title, , url]) => `<a href="${url}">${icon(name)}<span>${title}${name === "audio" ? "<small>音频可视化工具</small>" : ""}</span><span aria-hidden="true">↗</span></a>`).join("")}</div>
+            <p class="quick-empty" role="status" hidden>没有匹配的页面。试试其他关键词。</p>
+        </div>`;
         document.body.append(dialog);
         wireDialog(dialog);
         const search = dialog.querySelector("input");
@@ -107,7 +110,7 @@
         search.addEventListener("input", () => {
             const query = search.value.trim().toLocaleLowerCase();
             links.forEach((link, index) => {
-                const searchText = onHome ? `${link.textContent} ${destinations[index][2]}` : link.textContent;
+                const searchText = `${link.textContent} ${destinations[index][2]}`;
                 link.hidden = !searchText.toLocaleLowerCase().includes(query);
             });
             dialog.querySelector(".quick-empty").hidden = links.some(link => !link.hidden);
@@ -137,7 +140,7 @@
         const signature = document.createElement("div");
         signature.className = "shell footer-signature";
         signature.innerHTML = '<div class="footer-wordmark">Flavor<span>Studio.</span></div>' +
-            (onHome ? "" : '<div><p>好点子，还在生长。</p><a href="./studio">和我们一起，把想法做出来 ↗</a></div>');
+            (onHome ? "" : '<a href="./studio">了解工作室 <span aria-hidden="true">↗</span></a>');
         footer.before(signature);
     }
     const topButton = document.createElement("button");

@@ -22,7 +22,7 @@
 .studio-disciplines li { display: flex; align-items: center; gap: .8rem; }
 .studio-disciplines li::before { width: 5px; height: 5px; border: 1px solid #72aa83; border-radius: 1px; content: ""; transform: rotate(45deg); }
 .studio-section { padding-block: 5.8rem 0; }
-.studio-section-heading { display: grid; grid-template-columns: .6fr 1.5fr 1fr; gap: 2rem; align-items: end; margin-bottom: 2.6rem; }
+.studio-section-heading { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: 2.6rem; }
 .studio-section-heading .section-index { align-self: start; padding-top: .4rem; }
 .studio-section-heading h2 { font-size: clamp(2rem, 3.2vw, 2.75rem); font-weight: 580; letter-spacing: -.045em; line-height: 1.35; }
 .studio-section-heading > p:last-child { max-width: 23rem; color: var(--muted); font-size: .9rem; line-height: 1.9; }
@@ -53,7 +53,7 @@
 .business-icon svg { width: 25px; height: 25px; stroke: currentColor; stroke-width: 1.35; }
 .business-number { grid-column: 3; grid-row: 1; color: #91a297; font: 10px/1.5 var(--mono); }
 .business-label { grid-column: 2; grid-row: 1; color: #789181; font: 10px/1.5 var(--mono); letter-spacing: .06em; }
-.business-row h3 { grid-column: 2; margin-top: 3px; font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; }
+.business-row h3 { grid-column: 2; grid-row: 1; margin-top: 3px; font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; }
 .business-row > p:last-of-type { grid-column: 2; max-width: 29rem; margin-top: .4rem; color: var(--muted); font-size: .9rem; line-height: 1.9; }
 .business-symbol { display: none; }
 .business-row .text-action { grid-column: 2; justify-self: start; min-height: 38px; padding: 5px 0; border: 0; color: var(--accent); background: none; font-size: 12px; font-weight: 550; cursor: pointer; }
@@ -70,8 +70,9 @@
 .join-sponsor { color: #d5e9d9; font-size: .86rem; text-decoration: underline; text-underline-offset: 5px; }
 .studio-page .qr-card h2 { line-height: 1.4; }
 .studio-page .modal .contact-list b { font-weight: 400; }
+.studio-page .modal h2 + .contact-list { margin-top: 22px; }
 @media (hover: hover) and (pointer: fine) { .business-row .text-action:hover, .join-sponsor:hover { text-decoration: underline; text-underline-offset: 5px; } }
-@media (max-width: 1050px) { .studio-hero { gap: 0 2rem; } .studio-introduction h1 { font-size: 3.2rem; } .specimen-logo { height: 295px; } .specimen-logo img { width: 230px; height: 230px; } .brand-story-layout { gap: 2rem; } .story-brand { width: 73%; } .business-list { gap: 0 2rem; } .studio-section-heading { grid-template-columns: .5fr 1.3fr 1fr; gap: 1.5rem; } }
+@media (max-width: 1050px) { .studio-hero { gap: 0 2rem; } .studio-introduction h1 { font-size: 3.2rem; } .specimen-logo { height: 295px; } .specimen-logo img { width: 230px; height: 230px; } .brand-story-layout { gap: 2rem; } .story-brand { width: 73%; } .business-list { gap: 0 2rem; } .studio-section-heading { gap: 1.5rem; } }
 @media (max-width: 760px) {
     .studio-hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 2.75rem; }
     .studio-introduction h1 { font-size: clamp(2.4rem, 7.6vw, 3.3rem); }

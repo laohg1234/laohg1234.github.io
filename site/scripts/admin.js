@@ -3,6 +3,7 @@ const passwordBox = document.querySelector("#password-box");
 const passwordForm = document.querySelector("#password-form");
 const passwordInput = document.querySelector("#password-input");
 const passwordError = document.querySelector("#password-error");
+const passwordStatus = document.querySelector("#password-status");
 const submitButton = document.querySelector("#submit-button");
 const togglePassword = document.querySelector("#toggle-password");
 const content = document.querySelector("#content");
@@ -64,6 +65,7 @@ function showDashboard(markup) {
 }
 
 function showError(message) {
+    passwordStatus.textContent = "";
     passwordError.textContent = message;
     passwordBox.classList.remove("shake");
     requestAnimationFrame(() => passwordBox.classList.add("shake"));
@@ -71,7 +73,7 @@ function showError(message) {
 
 function setSubmitting(submitting) {
     submitButton.disabled = submitting;
-    submitButton.firstChild.textContent = submitting ? "正在验证 " : "验证并进入 ";
+    passwordStatus.textContent = submitting ? "正在验证密码…" : "";
 }
 
 function wait(milliseconds) {
@@ -90,7 +92,7 @@ passwordForm.addEventListener("submit", async (event) => {
 
     const remainingDelay = nextAttemptAt - Date.now();
     if (remainingDelay > 0) {
-        showError(`尝试过于频繁，请在 ${Math.ceil(remainingDelay / 1000)} 秒后重试。`);
+        showError(`请等 ${Math.ceil(remainingDelay / 1000)} 秒再试。`);
         return;
     }
 
@@ -107,7 +109,7 @@ passwordForm.addEventListener("submit", async (event) => {
         const delay = Math.min(5000, 400 * (2 ** Math.min(failedAttempts - 1, 4)));
         nextAttemptAt = Date.now() + delay;
         await wait(delay);
-        showError("密码错误，无法解密管理内容。");
+        showError(error.name === "OperationError" ? "密码不正确。" : "没能打开管理界面。刷新页面后再试。");
         passwordInput.select();
     } finally {
         setSubmitting(false);

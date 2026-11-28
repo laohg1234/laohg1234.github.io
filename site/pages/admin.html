@@ -9,7 +9,7 @@
     <title>FAlphaWeb 管理界面</title>
     <link rel="icon" href="./flavor-mark.png">
     <link rel="stylesheet" href="./site-polish.css?v=PW3.50A-r2">
-    <link rel="stylesheet" href="./admin.css?v=PW3.50A-r2">
+    <link rel="stylesheet" href="./admin.css?v=20261127-pages">
 </head>
 <body class="polished-page admin-page">
     <main id="password-container" class="auth-page">
@@ -17,28 +17,23 @@
             <svg class="workspace-art" viewBox="0 0 520 620" fill="none" aria-hidden="true"><g stroke="#8dbe9e"><path d="M-10 146c92-54 180-43 249 30s139 102 290 20M-10 164c92-54 180-43 249 30s139 102 290 20M-10 182c92-54 180-43 249 30s139 102 290 20" opacity=".25"/><ellipse cx="356" cy="453" rx="132" ry="87" transform="rotate(-35 356 453)" opacity=".45"/><ellipse cx="356" cy="453" rx="171" ry="116" transform="rotate(-35 356 453)" opacity=".2"/><path d="M175 452h340M355 276v320" opacity=".15"/></g><g transform="translate(275 370)"><path d="m0 45 80-45 80 45-80 46z" fill="#9ed3ac"/><path d="m0 45 80 46v85L0 131z" fill="#3b875e"/><path d="m80 91 80-46v86l-80 45z" fill="#226847"/><path d="m31 47 49-28 49 28-49 28z" stroke="#d7f0d9"/><path d="M80 90v86" stroke="#aacfb34d"/></g><circle cx="471" cy="391" r="5" fill="#afdab8"/><path d="m151 511 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#a3cfae"/></svg>
             <a class="mini-brand" href="./" aria-label="返回个人主页"><span class="admin-mark" aria-hidden="true">F.</span>FAlphaWeb</a>
             <div class="workspace-copy">
-                <p class="workspace-index">FLAVORSTUDIO / WORKSPACE</p>
-                <h2 id="workspace-title">留给创作，<br>一点秩序。</h2>
-                <p class="workspace-description">创作、资源与工作室，<br>在这里有序连接。</p>
+                <h2 id="workspace-title">FlavorStudio</h2>
                 <div class="workspace-rule" aria-hidden="true"><span></span><span></span><span></span></div>
             </div>
-            <div class="workspace-foot"><span>FLAVORSTUDIO</span><span>EST. 2022.03.11</span></div>
         </aside>
         <div class="auth-form-panel">
             <a class="back-link" href="./"><span aria-hidden="true">←</span> 返回个人主页</a>
             <section id="password-box" class="auth-card" aria-labelledby="auth-title">
                 <span class="auth-symbol" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="12" width="16" height="12" rx="3"/><path d="M9 12V8a5 5 0 0 1 10 0v4m-5 5v3" stroke-linecap="round"/></svg></span>
-                <p class="eyebrow">FALPHAWEB / 管理界面</p>
-                <h1 id="auth-title">进入管理界面</h1>
-                <p class="auth-intro">请输入管理密码以继续。管理内容会在验证成功后于浏览器中解密。</p>
+                <h1 id="auth-title">FAlphaWeb 管理界面</h1>
                 <form id="password-form" novalidate>
                     <label for="password-input">管理密码</label>
                     <div class="input-row">
-                        <input type="password" id="password-input" autocomplete="current-password" placeholder="输入密码" required aria-describedby="password-error">
+                        <input type="password" id="password-input" autocomplete="current-password" required aria-describedby="password-error">
                         <button class="toggle-password" id="toggle-password" type="button" aria-label="显示密码">显示</button>
                     </div>
-                    <p id="password-error" class="form-error" role="alert" aria-live="polite"></p>
-                    <button class="submit-button" id="submit-button" type="submit">验证并进入 <span aria-hidden="true">↗</span></button>
+                    <div class="auth-feedback"><p id="password-error" class="form-error" role="alert"></p><p id="password-status" class="form-status" role="status"></p></div>
+                    <button class="submit-button" id="submit-button" type="submit">进入管理界面 <span aria-hidden="true">↗</span></button>
                 </form>
                 <p class="access-note"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1" stroke="currentColor"/><path d="M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7M8 10v1.5" stroke="currentColor" stroke-linecap="round"/></svg>仅供工作室内部使用</p>
             </section>
@@ -47,6 +42,6 @@
     </main>
     <div id="content" class="dashboard" hidden tabindex="-1"></div>
     <script src="./admin-data.js"></script>
-    <script src="./admin.js"></script>
+    <script src="./admin.js?v=20261127-pages"></script>
 </body>
 </html>

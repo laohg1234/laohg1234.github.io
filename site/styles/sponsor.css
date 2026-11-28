@@ -20,7 +20,7 @@
 .support-signature { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px dashed #d2e2d6; color: #7b9482; font-size: 10px; }
 .support-signature span { color: #366143; font-family: Georgia, serif; font-size: 14px; font-style: italic; }
 .why-section { padding-block: 3.6rem 4.8rem; }
-.sponsor-section-heading { display: grid; grid-template-columns: .6fr 1.4fr 1fr; align-items: end; gap: 2rem; margin-bottom: 2.6rem; }
+.sponsor-section-heading { margin-bottom: 2.6rem; }
 .sponsor-section-heading .section-index { align-self: start; padding-top: .4rem; }
 .sponsor-section-heading h2 { font-size: clamp(2rem, 3vw, 2.7rem); font-weight: 580; line-height: 1.35; letter-spacing: -.045em; }
 .sponsor-section-heading > p:last-child { color: var(--muted); font-size: .9rem; line-height: 1.9; }

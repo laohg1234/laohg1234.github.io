@@ -124,6 +124,7 @@ h1, h2, h3 { font-weight: 600; line-height: 1.35; overflow-wrap: break-word; }
 .quick-dialog .modal-card { padding-bottom: 22px; }
 .quick-search { display: flex; align-items: center; gap: 12px; margin-block: 26px 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #f4f8f4; }
 .quick-search:focus-within { border-color: var(--accent); }
+.quick-search-label { flex: 0 0 auto; color: var(--muted); font-size: 12px; }
 .quick-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font-size: 15px; }
 .quick-list { display: grid; gap: 5px; }
 .quick-list a { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 10px; }
