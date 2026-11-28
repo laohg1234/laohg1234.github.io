@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { build, outputRoot } from './build.mjs';
 
 await build();
-const required = ['index.html', '404.html', 'error-page.css', 'version.json', 'admin-data.js',
+const required = ['index.html', 'open-in-browser.html', 'browser-handoff.js', '404.html', 'error-page.css', 'version.json', 'admin-data.js',
   'game.html', 'n.html', 'cookies.html', 'cookies.mp4', 'play/index.html', 'play/games.json',
   'flaudioviz/index.html', 'resources/js/cr.js', 'static/index.js'];
 for (const file of required) await access(path.join(outputRoot, file));
