@@ -1,80 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f9f6">
-    <meta name="keywords" content="瓜瓜, 软件, Scratch, 下载">
-    <meta name="description" content="黄瓜 LaHG 的软件与实验项目下载页。">
-    <title>软件与工具 · 黄瓜 LaHG</title>
-    <link rel="icon" href="./flavor-mark.png">
-    <link rel="stylesheet" href="./site-polish.css?v=20261127-pages">
-    <link rel="stylesheet" href="./app-page.css?v=20261127-pages">
-    <script src="./site-ui.js?v=20261127-pages" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdf8">
+  <title>软件与工具 · 黄瓜 LaHG</title>
+
+  <link rel="icon" href="./flavor-mark.png">
+  <script>try { if(localStorage.getItem('flavor-palette')==='night') document.documentElement.dataset.theme='night' } catch {}</script>
+  <link rel="stylesheet" href="./field.css">
+  <link rel="stylesheet" href="./rooms.css">
+  <script src="./field.js" defer></script>
+  <script src="./meadow.js" defer></script>
+
 </head>
-<body class="polished-page app-page">
-    <a class="skip-link" href="#main">跳到主要内容</a>
-    <header class="site-header">
-        <div class="shell nav-inner">
-            <a class="site-brand" href="./"><span class="site-mark site-avatar" aria-hidden="true"><img src="./avatar-lahg.jpg?v=20261114" alt="" width="34" height="34"></span><span>LaHG<span class="brand-caption">个人网站</span></span></a>
-            <nav class="site-nav" aria-label="主导航">
-                <a href="./">首页</a><a href="./studio">工作室</a><a href="./app" aria-current="page">软件</a><a href="./game">游戏</a><a href="./sponsor">赞助</a>
-            </nav>
-        </div>
-    </header>
-
-    <main id="main" class="shell software-main">
-        <section class="software-intro" aria-labelledby="page-title">
-            <div>
-                <h1 id="page-title">软件与<span>工具</span></h1>
-            </div>
-            <div class="software-intro-note"><p>浏览器工具与可下载的 TurboWarp 项目。</p></div>
-        </section>
-
-        <section class="tool-feature" data-scroll-scene aria-labelledby="featured-tool-title">
-          <div class="tool-feature-sticky">
-            <div class="tool-feature-copy">
-                <h2 id="featured-tool-title">FLAudioViz</h2>
-                <p class="tool-feature-summary">音频可视化制作工具</p>
-                <p class="tool-feature-description">编辑音乐可视化效果与歌词，预览作品。</p>
-                <a class="button button-primary" href="./flaudioviz/">打开 FLAudioViz <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="workspace-stage">
-                <svg class="workspace-orbit" viewBox="0 0 700 580" fill="none" aria-hidden="true"><ellipse cx="350" cy="290" rx="305" ry="220" stroke="currentColor" stroke-dasharray="3 8"/><ellipse cx="350" cy="290" rx="340" ry="260" stroke="currentColor" opacity=".4"/><path d="M30 290h640M350 20v540" stroke="currentColor" opacity=".4"/><circle cx="350" cy="30" r="5" fill="currentColor"/><path d="m650 280 10 10-10 10" stroke="currentColor"/></svg>
-                <div class="workspace-layer workspace-layer--back" aria-hidden="true"></div>
-                <a class="tool-preview" href="./flaudioviz/" aria-label="打开 FLAudioViz 音频可视化制作工具">
-                    <div class="preview-chrome" aria-hidden="true"><span><i></i>FLAudioViz</span></div>
-                    <img src="./flaudioviz/assets/tutorial-overview-zh.webp" alt="FLAudioViz 的可视化编辑工作区" width="1380" height="860" loading="eager">
-                </a>
-            </div>
+<body class="page-app">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="返回个人主页">
+        <img src="./avatar-lahg.jpg" alt="" width="38" height="38">LaHG
+      </a>
+      <nav id="links" aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a href="./studio.html">工作室</a>
+        <a href="./app.html" aria-current="page">软件</a>
+        <a href="./game.html">游戏</a>
+        <a href="./sponsor.html">赞助</a>
+      </nav>
+      <div class="utilities">
+        <button class="round theme" type="button" aria-label="切换到夜晚"><i data-icon="moon" aria-hidden="true"></i></button>
+        <a class="support" id="support-center" href="https://flavorserv.5yu.fun/" target="_blank" rel="noreferrer" aria-label="FlavorStudio客户服务中心"><i data-icon="headset" aria-hidden="true"></i><span>客户服务</span></a>
+        <button class="round menu" aria-controls="links" aria-expanded="false" aria-label="打开导航"><i data-icon="menu" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+<main id="main">
+    <section class="hero interior software">
+      <div class="meadow" aria-hidden="true"></div>
+      <div class="wrap duo">
+        <div class="lead">
+          <h1>软件与<span>工具</span></h1>
+          <p>用 <b>FLAudioViz</b> 把音乐做成视频。导入一首歌，选好频谱样式，配上歌词就能预览。</p>
+          <div class="actions">
+            <a class="btn primary" href="./flaudioviz/">打开 FLAudioViz <i data-icon="up"></i></a>
+            <a class="go" href="#downloads">项目下载 <i data-icon="down"></i></a>
           </div>
-        </section>
-
-        <section class="software-archive" aria-labelledby="archive-title">
-            <div class="archive-heading"><h2 id="archive-title">下载与开发</h2></div>
-            <div class="software-list">
-                <article class="software-row" data-reveal>
-                    <span class="software-number software-number--project" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5" width="24" height="17" rx="3"/><path d="M11 27h10M16 22v5m-7-16 4 3-4 3m7 0h6"/></svg></span>
-                    <div class="software-row-title"><h3>laohgdows 10</h3></div>
-                    <p>桌面系统项目，使用 TurboWarp 打开。</p>
-                    <div class="software-row-action"><a href="./laohgdows%2010.sb3" download aria-label="下载 laohgdows 10 项目">下载项目 <span aria-hidden="true">↓</span></a><small>.sb3 文件</small></div>
-                </article>
-                <article class="software-row" data-reveal>
-                    <span class="software-number" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m10 9-7 7 7 7m12-14 7 7-7 7m-4-19-4 24"/></svg></span>
-                    <div class="software-row-title"><h3>TurboWarp</h3></div>
-                    <p>打开和编辑 .sb3 项目。</p>
-                    <div class="software-row-action"><a href="https://desktop.turbowarp.org/" target="_blank" rel="noreferrer">下载 TurboWarp <span aria-hidden="true">↗</span></a><small>官网</small></div>
-                </article>
-                <article class="software-row" data-reveal>
-                    <span class="software-number" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="11" r="5"/><path d="M3 28v-3a9 9 0 0 1 18 0v3m0-17h8m-4-4v8"/></svg></span>
-                    <div class="software-row-title"><h3>参与软件开发</h3></div>
-                    <p>加入黄瓜味工作室，参与网页工具、小游戏和软件开发。</p>
-                    <div class="software-row-action"><a href="./studio">了解工作室 <span aria-hidden="true">↗</span></a></div>
-                </article>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer"><div class="shell footer-inner"><span><strong>LaHG Software Lab</strong> · Powered By FAlphaWeb</span><span>©2026 FlavorStudio</span></div></footer>
+        </div>
+        <div class="player">
+          <div class="record" aria-hidden="true"><div></div></div>
+          <svg class="notes" viewBox="0 0 42 38" fill="currentColor" aria-hidden="true"><path d="M7 10h4V8h5V6h6v6h-6v2h-5v12H9v2H2v-2H0v-5h2v-2h5ZM32 16h4v3h3v3h3v5h-3v-2h-3v9h-3v2h-6v-2h-2v-5h2v-2h5Z"/></svg>
+          <button type="button" class="window" data-open="editor" aria-label="放大 FLAudioViz 界面">
+            <span class="chrome"><span></span>FLAudioViz<i data-icon="expand"></i></span>
+            <img src="./flaudioviz/assets/tutorial-overview-zh.webp" alt="FLAudioViz 的音频可视化工作区">
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="level wrap" id="downloads">
+      <div class="section-top"><h2>下载与开发</h2></div>
+      <div class="lines">
+        <a class="row" href="./laohgdows%2010.sb3" download><i data-icon="monitor"></i>
+          <div><h3>laohgdows 10</h3><p>用 TurboWarp 打开的桌面系统项目。</p></div>
+          <span>下载 .sb3</span><i data-icon="download"></i>
+        </a>
+        <a class="row" href="https://desktop.turbowarp.org/" target="_blank" rel="noreferrer"><i data-icon="code"></i>
+          <div><h3>TurboWarp</h3><p>在电脑上运行和编辑 Scratch 项目。</p></div>
+          <span>前往官网</span><i data-icon="up"></i>
+        </a>
+        <a class="row" href="./studio.html"><i data-icon="cube"></i>
+          <div><h3>参与开发</h3><p>加入黄瓜味工作室，和我们一起做网页工具和小游戏。</p></div>
+          <span>了解工作室</span><i data-icon="right"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="pop wide">
+      <button class="round" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      <h2 id="editor-title">FLAudioViz</h2>
+      <img src="./flaudioviz/assets/tutorial-overview-zh.webp" alt="FLAudioViz 编辑器界面"><a class="go" href="./flaudioviz/">打开编辑器 <i data-icon="up"></i></a>
+    </div>
+  </dialog>
+  <footer class="footer">
+    <div class="wrap">
+      <span>Powered By <b>FAlphaWeb</b></span>
+      <span>©2026 FlavorStudio</span>
+    </div>
+  </footer>
 </body>
 </html>

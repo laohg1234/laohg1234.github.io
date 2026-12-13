@@ -1,68 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f9f6">
-    <meta name="description" content="认识黄瓜味工作室与 FlavorSERV 地图组，了解我们的游戏、音乐、视频与《我的世界》创作。">
-    <title>黄瓜味工作室 · FlavorStudio</title>
-    <link rel="icon" href="./flavor-mark.png">
-    <link rel="stylesheet" href="./site-polish.css?v=20261127-pages">
-    <link rel="stylesheet" href="./studio.css?v=20261127-pages">
-    <script src="./site-ui.js?v=20261127-pages" defer></script>
-    <script src="./studio.js?v=PW3.50A-community" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdf8">
+  <title>黄瓜味工作室 · FlavorStudio</title>
+
+  <link rel="icon" href="./flavor-mark.png">
+  <script>try { if(localStorage.getItem('flavor-palette')==='night') document.documentElement.dataset.theme='night' } catch {}</script>
+  <link rel="stylesheet" href="./field.css">
+  <link rel="stylesheet" href="./rooms.css">
+  <script src="./field.js" defer></script>
+  <script src="./meadow.js" defer></script>
+
 </head>
-<body class="polished-page studio-page">
-    <a class="skip-link" href="#main">跳到主要内容</a>
-    <header class="site-header">
-        <div class="shell nav-inner">
-            <a class="site-brand" href="./studio" aria-label="黄瓜味工作室首页"><span class="site-mark site-studio-mark" aria-hidden="true"><img src="./flavor-nav-logo.png" alt="" width="26" height="26"></span><span>FlavorStudio</span></a>
-            <nav class="site-nav" aria-label="页面导航"><a href="./">主页</a><a href="./studio" aria-current="page">工作室</a><a href="./app">软件</a><a href="./game">游戏</a><a href="./sponsor">赞助</a></nav>
+<body class="page-studio">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="返回个人主页">
+        <img src="./flavor-nav-logo.png" alt="" width="38" height="38">FlavorStudio
+      </a>
+      <nav id="links" aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a href="./studio.html" aria-current="page">工作室</a>
+        <a href="./app.html">软件</a>
+        <a href="./game.html">游戏</a>
+        <a href="./sponsor.html">赞助</a>
+      </nav>
+      <div class="utilities">
+        <button class="round theme" type="button" aria-label="切换到夜晚"><i data-icon="moon" aria-hidden="true"></i></button>
+        <a class="support" id="support-center" href="https://flavorserv.5yu.fun/" target="_blank" rel="noreferrer" aria-label="FlavorStudio客户服务中心"><i data-icon="headset" aria-hidden="true"></i><span>客户服务</span></a>
+        <button class="round menu" aria-controls="links" aria-expanded="false" aria-label="打开导航"><i data-icon="menu" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+<main id="main">
+    <section class="hero interior studio">
+      <div class="meadow" aria-hidden="true"></div>
+      <div class="wrap duo">
+        <div class="lead">
+          <p class="since">成立于 2022 年 3 月 11 日</p>
+          <h1>黄瓜味<span>工作室</span></h1>
+          <p>我们一起做游戏、写软件、录音乐，也把创作过程拍成视频。</p>
+          <div class="actions">
+            <button type="button" class="btn primary" data-open="contact" id="joinBtn">加入工作室<i data-icon="right"></i></button>
+            <a class="btn" href="./sponsor.html"><i data-icon="heart"></i>赞助工作室</a>
+          </div>
         </div>
-    </header>
-    <main id="main">
-        <section class="studio-hero shell" aria-labelledby="hero-title">
-            <div class="studio-introduction">
-                <p class="eyebrow">成立于 2022 年 3 月 11 日</p>
-                <h1 id="hero-title"><span>黄瓜味工作室</span></h1>
-                <p class="hero-intro">黄瓜味工作室创作游戏、音乐与视频，旗下 FlavorSERV 地图组制作《我的世界》地图、模组与皮肤。</p>
-                <div class="hero-actions"><button class="button button-primary" id="joinBtn" type="button">加入工作室 <span aria-hidden="true">↗</span></button><a class="button button-ghost" href="#about">了解我们 <span aria-hidden="true">↓</span></a></div>
-                <a class="support-entry" id="support-center" href="https://flavorserv.5yu.fun/">
-                    <svg class="support-entry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3m0 3v1a4 4 0 0 1-4 4h-4"/><rect x="3" y="11" width="4" height="7" rx="2"/><rect x="17" y="11" width="4" height="7" rx="2"/></svg>
-                    <span class="support-entry-text"><strong>FlavorStudio客户服务中心</strong><small>玩家举报、反馈与申诉、社区申请、进度查询</small></span>
-                    <span class="support-entry-arrow" aria-hidden="true">↗</span>
-                </a>
-            </div>
-            <figure class="studio-specimen"><div class="specimen-meta"><span><i aria-hidden="true"></i> FLAVORSTUDIO</span><span>NO. 001</span></div><div class="specimen-logo"><svg class="specimen-orbit" viewBox="0 0 440 330" fill="none" aria-hidden="true"><ellipse cx="220" cy="169" rx="190" ry="80" stroke="currentColor" stroke-dasharray="3 8" transform="rotate(-24 220 169)"/><ellipse cx="220" cy="169" rx="148" ry="132" stroke="currentColor" opacity=".55" transform="rotate(34 220 169)"/><path d="m89 242 131-63 131 63v26l-131 63-131-63z" fill="#b9d6c4" stroke="#8cb89e"/><path d="m89 242 131 63 131-63M220 305v26" stroke="#8cb89e"/><path d="m89 242 131-63 131 63-131 63z" fill="#eef8ef" stroke="#8cb89e"/><circle cx="368" cy="102" r="10" fill="#087f4b" stroke="#fff" stroke-width="4"/><circle cx="74" cy="203" r="6" fill="#fff" stroke="#087f4b" stroke-width="2"/><path d="M338 256h20m-10-10v20M94 66h14m-7-7v14" stroke="#087f4b" stroke-width="1.5"/></svg><img src="./flavor-studio-lockup.png" alt="Flavor Studio 品牌标志" width="500" height="500"></div><figcaption><span>MAKE · PLAY · SHARE</span><span>EST. 2022.03.11</span></figcaption></figure>
-            <ul class="studio-disciplines" aria-label="工作室方向"><li>游戏</li><li>我的世界</li><li>音乐</li><li>视频</li><li>社区</li></ul>
-        </section>
-        <section class="studio-section brand-story shell" id="about" aria-labelledby="about-title" data-scroll-scene>
-            <div class="studio-section-heading"><h2 id="about-title">创作团队</h2><p>自 2025 年 12 月起，两个团队分别负责不同方向的创作。</p></div>
-            <div class="brand-story-layout">
-            <div class="brand-story-art" aria-hidden="true"><svg class="story-connection" viewBox="0 0 500 440" fill="none"><ellipse cx="250" cy="220" rx="203" ry="158" stroke="currentColor" stroke-dasharray="3 8"/><path d="M91 142c160 0 26 179 207 179M405 133c-160 0-46 184-210 184" stroke="currentColor"/><circle cx="91" cy="142" r="7" fill="#087f4b"/><circle cx="405" cy="133" r="7" fill="#a4d8b9"/><path d="M242 48h16m-8-8v16M64 333h16m-8-8v16" stroke="currentColor"/></svg><div class="story-brand story-brand-main"><span>FLAVORSTUDIO</span><img src="./flavor-studio-lockup.png" alt="" width="500" height="500"></div><div class="story-brand story-brand-serv"><span>FlavorSERV</span><img src="./flavor-serv-lockup.png" alt="" width="660" height="100"></div></div>
-            <div class="division-list">
-                <article class="division-row"><div class="division-wordmark"><img src="./flavor-studio-lockup.png" alt="FlavorStudio" width="500" height="500" loading="lazy"></div><div class="division-copy"><h3>黄瓜味工作室</h3><p>制作游戏、软件工具、音乐与视频。</p></div></article>
-                <article class="division-row"><div class="division-wordmark serv-wordmark"><img src="./flavor-serv-lockup.png" alt="FlavorSERV" width="660" height="100" loading="lazy"></div><div class="division-copy"><h3>FlavorSERV 地图组</h3><p>制作《我的世界》地图、模组与皮肤。</p></div></article>
-            </div>
-            </div>
-        </section>
-        <section class="studio-section services-section shell" id="services" aria-labelledby="services-title">
-            <div class="studio-section-heading"><h2 id="services-title">音乐、视频与玩家社区</h2></div>
-            <div class="business-list">
-                <article class="business-row"><span class="business-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M10 21V7l13-3v14M10 11l13-3"/><ellipse cx="6.5" cy="21" rx="3.5" ry="3"/><ellipse cx="19.5" cy="18" rx="3.5" ry="3"/></svg></span><span class="business-number" aria-hidden="true">01</span><h3>音乐业务</h3><p>原创音乐、配乐与声音制作。</p><span class="business-symbol" aria-hidden="true">♪</span></article>
-                <article class="business-row"><span class="business-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><rect x="3" y="6" width="16" height="16" rx="4"/><path d="m19 11 6-4v14l-6-4M8 11l6 3-6 3z"/></svg></span><span class="business-number" aria-hidden="true">02</span><h3>视频业务</h3><p>短视频与影像制作，发布于抖音、视频号等平台。</p><span class="business-symbol" aria-hidden="true">↗</span></article>
-                <article class="business-row"><span class="business-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M24 13c0 6-5 10-11 10l-6 3v-5C4 19 2 16 2 13 2 7 7 3 13 3s11 4 11 10Z"/><path d="M8 12h.1M14 12h.1M20 12h.1" stroke-width="3" stroke-linecap="round"/></svg></span><span class="business-number" aria-hidden="true">03</span><h3>黄瓜味CFS</h3><p>工作室动态与服务信息。</p><button class="text-action" id="serviceWechatBtn" type="button" aria-label="查看黄瓜味CFS服务号二维码">查看二维码 <span aria-hidden="true">↗</span></button></article>
-                <article class="business-row"><span class="business-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><rect x="3" y="4" width="22" height="18" rx="5"/><path d="m8 22-2 4 9-4M9 10h10M9 15h7"/></svg></span><span class="business-number" aria-hidden="true">04</span><h3>玩家社区</h3><p>在 QQ 群交流地图与玩法。</p><button class="text-action" id="communityBtn" type="button" aria-haspopup="dialog" aria-controls="joinDialog">联系工作室 <span aria-hidden="true">↗</span></button></article>
-            </div>
-        </section>
-        <section class="studio-join shell" id="join" aria-labelledby="join-title"><div><h2 id="join-title">加入工作室</h2></div><div class="join-action"><p>欢迎参与游戏、软件、音乐与视频制作。</p><div class="join-buttons"><button class="button" id="joinBtnBottom" type="button">联系工作室 <span aria-hidden="true">↗</span></button><a class="join-sponsor" href="./sponsor">赞助工作室 <span aria-hidden="true">↗</span></a></div></div></section>
-    </main>
-    <footer class="site-footer"><div class="shell footer-inner"><span><strong>FLAVORSTUDIO</strong> · Powered By FAlphaWeb</span><span>©2026 FlavorStudio</span></div></footer>
-    <dialog class="modal" id="joinDialog" aria-labelledby="join-dialog-title"><div class="modal-card"><button class="modal-close" type="button" data-close="joinDialog" aria-label="关闭">×</button><h2 id="join-dialog-title">联系工作室</h2><div class="contact-list">
-        <a href="https://qm.qq.com/q/exuEa0Kkqk" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">群</span><span><strong>加入 QQ 群</strong></span><b aria-hidden="true">↗</b></a>
-        <button class="qq-copy" type="button" data-copy="2123084080" aria-label="复制瓜瓜的 QQ 号 2123084080"><span class="contact-icon" aria-hidden="true">Q</span><span><strong>复制瓜瓜的 QQ 号</strong><small>2123084080</small></span><b aria-hidden="true">⧉</b></button>
-        <button id="wechatBtn" type="button"><span class="contact-icon" aria-hidden="true">微</span><span><strong>黄瓜味CFS</strong><small>微信服务号</small></span><b aria-hidden="true">↗</b></button>
-    </div></div></dialog>
-    <dialog class="modal" id="wechatDialog" aria-labelledby="wechat-dialog-title"><div class="modal-card qr-card"><button class="modal-close" type="button" data-close="wechatDialog" aria-label="关闭">×</button><h2 id="wechat-dialog-title">黄瓜味CFS</h2><div class="qr-frame"><img src="./wechatmp.png" alt="黄瓜味CFS微信服务号二维码" width="1710" height="624"></div><p class="qr-note">用微信扫码关注服务号</p></div></dialog>
+        <div class="house" aria-hidden="true">
+          <img src="./cabin.svg" alt="">
+          <img class="house-mark" src="./flavor-nav-logo.png" alt="">
+          <img class="house-bud" src="./bud.svg" alt="">
+        </div>
+      </div>
+    </section>
+    <section class="level wrap" id="about">
+      <div class="section-top"><h2>创作团队</h2></div>
+      <div class="teams">
+        <article class="division" data-arrive>
+          <div><img src="./flaudioviz/assets/flavorstudio-wordmark.png" alt="FlavorStudio"></div>
+          <h3>黄瓜味工作室</h3>
+          <p>开发游戏和网页工具，制作原创音乐、配乐和短视频。</p>
+          <a class="go" href="./app.html">浏览软件 <i data-icon="right"></i></a>
+        </article>
+        <article class="division" data-arrive>
+          <div><img src="./flavor-serv-lockup.png" alt="FlavorSERV"></div>
+          <h3>FlavorSERV 地图组</h3>
+          <p>专注《我的世界》地图、模组和皮肤制作，代表作是《物资乱斗》。</p>
+          <a class="go" href="./index.html#wuzi">了解物资乱斗 <i data-icon="right"></i></a>
+        </article>
+      </div>
+      <p class="team-date">从 2025 年 12 月起，两个团队分工创作。</p>
+    </section>
+    <section class="level wrap" id="services" data-arrive>
+      <div class="section-top"><h2>玩家社区</h2></div>
+      <div class="lines">
+        <a class="row" href="https://flavorserv.5yu.fun/" target="_blank" rel="noreferrer">
+          <i data-icon="headset"></i><div><h3>FlavorStudio 客户服务中心</h3><p>提交举报、反馈、申诉或社区申请，查询处理进度。</p></div><i data-icon="up"></i>
+        </a>
+        <button class="row" data-open="wechat" id="serviceWechatBtn">
+          <i data-icon="video"></i><div><h3>黄瓜味CFS</h3><p>在抖音和微信视频号看作品，关注微信服务号获取动态。</p></div><span>查看二维码</span><i data-icon="right"></i>
+        </button>
+        <a class="row" href="https://qm.qq.com/q/exuEa0Kkqk" target="_blank" rel="noreferrer">
+          <i data-icon="chat"></i><div><h3>玩家 QQ 群</h3><p>和其他玩家交流地图玩法。</p></div><span>加入 QQ 群</span><i data-icon="up"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <div class="pop">
+      <button class="round" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      <h2 id="contact-title">联系工作室</h2>
+      <a href="https://qm.qq.com/q/exuEa0Kkqk" target="_blank" rel="noreferrer" class="contact-row"><i data-icon="chat"></i>加入 QQ 群<i data-icon="up"></i></a>
+      <button class="contact-row" type="button" data-open="wechat"><i data-icon="cube"></i>黄瓜味CFS 微信服务号<i data-icon="right"></i></button>
+      <div class="qq">
+        <p>瓜瓜的 QQ 号</p><code>2123084080</code>
+        <button class="btn primary" data-copy="2123084080"><i data-icon="copy"></i>复制 QQ 号</button>
+        <span role="status"></span>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="wechat" aria-labelledby="wechat-title">
+    <div class="pop wide">
+      <button class="round" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      <h2 id="wechat-title">黄瓜味CFS</h2>
+      <img src="./wechatmp.png" width="1710" height="624" alt="黄瓜味CFS 微信服务号二维码">
+      <p>用微信扫码关注服务号，查看工作室动态。</p>
+    </div>
+  </dialog>
+  <footer class="footer">
+    <div class="wrap">
+      <span>Powered By <b>FAlphaWeb</b></span>
+      <span>©2026 FlavorStudio</span>
+    </div>
+  </footer>
 </body>
 </html>

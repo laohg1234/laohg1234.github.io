@@ -1,47 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#153b2b">
-    <meta name="keywords" content="FlavorStudio, 管理界面, FAlphaWeb">
-    <meta name="description" content="FAlphaWeb 管理界面">
-    <title>FAlphaWeb 管理界面</title>
-    <link rel="icon" href="./flavor-mark.png">
-    <link rel="stylesheet" href="./site-polish.css?v=PW3.50A-r2">
-    <link rel="stylesheet" href="./admin.css?v=20261127-pages">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdf8">
+  <title>FAlphaWeb 管理界面</title>
+
+  <link rel="icon" href="./flavor-mark.png">
+  <script>try { if(localStorage.getItem('flavor-palette')==='night') document.documentElement.dataset.theme='night' } catch {}</script>
+  <link rel="stylesheet" href="./field.css">
+  <link rel="stylesheet" href="./rooms.css">
+  <script src="./field.js" defer></script>
+  <script src="./meadow.js" defer></script>
+
 </head>
-<body class="polished-page admin-page">
-    <main id="password-container" class="auth-page">
-        <aside class="auth-brand-panel" aria-labelledby="workspace-title">
-            <svg class="workspace-art" viewBox="0 0 520 620" fill="none" aria-hidden="true"><g stroke="#8dbe9e"><path d="M-10 146c92-54 180-43 249 30s139 102 290 20M-10 164c92-54 180-43 249 30s139 102 290 20M-10 182c92-54 180-43 249 30s139 102 290 20" opacity=".25"/><ellipse cx="356" cy="453" rx="132" ry="87" transform="rotate(-35 356 453)" opacity=".45"/><ellipse cx="356" cy="453" rx="171" ry="116" transform="rotate(-35 356 453)" opacity=".2"/><path d="M175 452h340M355 276v320" opacity=".15"/></g><g transform="translate(275 370)"><path d="m0 45 80-45 80 45-80 46z" fill="#9ed3ac"/><path d="m0 45 80 46v85L0 131z" fill="#3b875e"/><path d="m80 91 80-46v86l-80 45z" fill="#226847"/><path d="m31 47 49-28 49 28-49 28z" stroke="#d7f0d9"/><path d="M80 90v86" stroke="#aacfb34d"/></g><circle cx="471" cy="391" r="5" fill="#afdab8"/><path d="m151 511 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#a3cfae"/></svg>
-            <a class="mini-brand" href="./" aria-label="返回个人主页"><span class="admin-mark" aria-hidden="true">F.</span>FAlphaWeb</a>
-            <div class="workspace-copy">
-                <h2 id="workspace-title">FlavorStudio</h2>
-                <div class="workspace-rule" aria-hidden="true"><span></span><span></span><span></span></div>
-            </div>
-        </aside>
-        <div class="auth-form-panel">
-            <a class="back-link" href="./"><span aria-hidden="true">←</span> 返回个人主页</a>
-            <section id="password-box" class="auth-card" aria-labelledby="auth-title">
-                <span class="auth-symbol" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="12" width="16" height="12" rx="3"/><path d="M9 12V8a5 5 0 0 1 10 0v4m-5 5v3" stroke-linecap="round"/></svg></span>
-                <h1 id="auth-title">FAlphaWeb 管理界面</h1>
-                <form id="password-form" novalidate>
-                    <label for="password-input">管理密码</label>
-                    <div class="input-row">
-                        <input type="password" id="password-input" autocomplete="current-password" required aria-describedby="password-error">
-                        <button class="toggle-password" id="toggle-password" type="button" aria-label="显示密码">显示</button>
-                    </div>
-                    <div class="auth-feedback"><p id="password-error" class="form-error" role="alert"></p><p id="password-status" class="form-status" role="status"></p></div>
-                    <button class="submit-button" id="submit-button" type="submit">进入管理界面 <span aria-hidden="true">↗</span></button>
-                </form>
-                <p class="access-note"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1" stroke="currentColor"/><path d="M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7M8 10v1.5" stroke="currentColor" stroke-linecap="round"/></svg>仅供工作室内部使用</p>
-            </section>
-            <footer class="auth-footer"><span>Powered By <strong>FAlphaWeb</strong></span><span>©2026 FlavorStudio</span></footer>
+<body class="page-admin">
+  <a class="skip" href="#password-input">跳到主要内容</a>
+  <div id="password-container" class="auth">
+    <div class="meadow" aria-hidden="true"></div>
+    <div class="wrap bar">
+      <a class="brand" href="./studio.html"><img src="./flavor-nav-logo.png" alt="" width="38" height="38">FlavorStudio</a>
+      <div class="utilities">
+        <button class="round theme" type="button" aria-label="切换到夜晚"><i data-icon="moon"></i></button>
+        <a class="back" href="./index.html"><i data-icon="left"></i>返回首页</a>
+      </div>
+    </div>
+    <main id="password-box" class="login">
+      <div class="guard" aria-hidden="true">
+        <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="#154436" d="M11 1h10v2h3v3h2v7h2v2h2v14h-2v2H4v-2H2V15h2v-2h2V6h2V3h3Zm1 7v5h8V8h-2V6h-4v2Z" fill-rule="evenodd"/>
+          <path fill="#ebfff4" d="M11 3h10v2h2v2h1v6h-2V7h-2V5h-8v2h-2v6H8V7h1V5h2Z"/>
+          <path fill="#28ac66" d="M4 15h24v14H4z"/><path fill="#9aeb62" d="M4 15h22v11H4z"/><path fill="#eaffba" d="M5 16h19v1H5z"/>
+          <path fill="#114637" d="M14 18h4v1h1v3h-2v4h-2v-4h-2v-3h1Z"/>
+        </svg>
+      </div>
+      <h1>FAlphaWeb 管理界面</h1>
+      <p>仅供工作室内部使用</p>
+      <form id="password-form" novalidate>
+        <label for="password-input">管理密码</label>
+        <div class="pass">
+          <input type="password" id="password-input" required autocomplete="current-password" aria-describedby="password-error">
+          <button type="button" id="toggle-password" aria-label="显示密码">显示</button>
         </div>
+        <div class="feedback"><p role="alert" id="password-error"></p><p role="status" id="password-status"></p></div>
+        <button class="btn primary" type="submit" id="submit-button">进入管理界面<i data-icon="right"></i></button>
+      </form>
     </main>
-    <div id="content" class="dashboard" hidden tabindex="-1"></div>
-    <script src="./admin-data.js"></script>
-    <script src="./admin.js?v=20261127-pages"></script>
+    <footer class="footer">
+    <div class="wrap">
+      <span>Powered By <b>FAlphaWeb</b></span>
+      <span>©2026 FlavorStudio</span>
+    </div>
+  </footer>
+  </div>
+  <div id="content" class="dashboard" hidden tabindex="-1"></div>
+  <script src="./admin-data.js"></script>
+  <script src="./admin.js"></script>
 </body>
 </html>

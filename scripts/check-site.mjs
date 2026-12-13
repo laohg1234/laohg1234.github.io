@@ -6,7 +6,9 @@ import { build, outputRoot } from './build.mjs';
 
 await build();
 const required = ['index.html', 'open-in-browser.html', 'browser-handoff.js', '404.html', 'error-page.css', 'version.json', 'admin-data.js',
-  'game.html', 'n.html', 'cookies.html', 'cookies.mp4', 'play/index.html', 'play/games.json',
+  'studio.html', 'app.html', 'sponsor.html', 'admin.html', 'game.html', 'n.html', 'cookies.html', 'cookies.mp4',
+  'field.css', 'pocket.css', 'rooms.css', 'field.js', 'pocket.js', 'meadow.js', 'pixel-tiles.js',
+  'bud.svg', 'cabin.svg', 'coin.svg', 'jump.svg', 'life.svg', 'play/index.html', 'play/games.json',
   'flaudioviz/index.html', 'resources/js/cr.js', 'static/index.js'];
 for (const file of required) await access(path.join(outputRoot, file));
 for (const file of ['114514.html', 'README.md', 'SECURITY.md', 'package.json', 'site.config.json', '.github/workflows/static.yml']) {
@@ -47,12 +49,17 @@ const errorPage = await readFile(path.join(outputRoot, '404.html'), 'utf8');
 const resourceUrls = [...errorPage.matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]).filter(url => !url.startsWith('#') && !/^https?:/.test(url));
 for (const url of resourceUrls) assert(url.startsWith('/'), `404 URL must resolve from the site root: ${url}`);
 const home = await readFile(path.join(outputRoot, 'index.html'), 'utf8');
-assert(home.includes('id="wuziRedeemDialog"'));
+assert(home.includes('data-open="redeem"') && home.includes('<dialog id="redeem"'), 'missing supply dialog or trigger');
 assert(home.includes('FSRB-0B88-CDT7'));
 const hub = await readFile(path.join(outputRoot, 'game.html'), 'utf8');
 assert(hub.includes('id="newGameCenter"'));
 assert(hub.includes('href="./play/"'));
-assert(hub.includes('./play/assets/covers/arcade-siege.webp'));
-assert(hub.includes('./play/assets/covers/race-ridge-rally.webp'));
+assert(hub.includes('src="./pixel-tiles.js"'), 'missing classic game artwork script');
+const tiles = [...hub.matchAll(/<canvas\b[^>]*\bdata-tile="([^"]+)"/g)].map(match => match[1]);
+assert.deepEqual(tiles.sort(), ['2048', 'b', 'd', 'n', 'plane', 'surf'], 'expected six classic game covers');
+for (const tile of tiles) {
+  assert(hub.includes(`href="./${tile}.html"`), `missing link to ${tile}`);
+  await access(path.join(outputRoot, tile + '.html'));
+}
 assert(!hub.includes('212') && !hub.includes('deluxe-'), 'game hub must not refer to the retired catalog');
 console.log('Site checks passed: deployment boundary, legacy paths, 404 root URLs, 30 exact covers, runtime/catalog parity, homepage supply code.');

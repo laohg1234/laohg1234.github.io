@@ -1,36 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f9f6">
-    <meta name="description" content="FlavorStudio 赞助中心：支付宝、微信支付和微信服务号「黄瓜味CFS」。">
-    <title>赞助中心 · FlavorStudio</title>
-    <link rel="icon" href="./flavor-mark.png">
-    <link rel="stylesheet" href="./site-polish.css?v=20261127-pages">
-    <link rel="stylesheet" href="./sponsor.css?v=20261127-pages">
-    <script src="./site-ui.js?v=20261127-pages" defer></script>
-    <script src="./sponsor.js?v=PW3.50A-r2" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdf8">
+  <title>赞助中心 · FlavorStudio</title>
+
+  <link rel="icon" href="./flavor-mark.png">
+  <script>try { if(localStorage.getItem('flavor-palette')==='night') document.documentElement.dataset.theme='night' } catch {}</script>
+  <link rel="stylesheet" href="./field.css">
+  <link rel="stylesheet" href="./rooms.css">
+  <script src="./field.js" defer></script>
+  <script src="./meadow.js" defer></script>
+
 </head>
-<body class="polished-page sponsor-page">
-    <a class="skip-link" href="#main">跳到主要内容</a>
-    <header class="site-header"><div class="shell nav-inner"><a class="site-brand" href="./" aria-label="返回个人主页"><span class="site-mark site-studio-mark" aria-hidden="true"><img src="./flavor-nav-logo.png" alt="" width="26" height="26"></span><span>FlavorStudio</span></a><nav class="site-nav" aria-label="页面导航"><a href="./">主页</a><a href="./studio">工作室</a><a href="./app">软件</a><a href="./game">游戏</a><a href="./sponsor" aria-current="page">赞助</a></nav></div></header>
-    <main id="main" class="shell">
-        <section class="sponsor-hero" aria-labelledby="page-title">
-            <div class="sponsor-introduction"><h1 id="page-title"><span>赞助中心</span></h1><p class="hero-intro">谢谢你支持 FlavorStudio 的创作。</p><div class="hero-actions"><a class="button button-primary" href="#methods">查看赞助方式 <span aria-hidden="true">↓</span></a><a class="button button-ghost" href="./studio">了解工作室 <span aria-hidden="true">↗</span></a></div></div>
-            <aside class="support-ledger"><div class="support-emblem" aria-hidden="true"><svg viewBox="0 0 180 110" fill="none"><ellipse cx="90" cy="68" rx="78" ry="26" stroke="#a3c9af" stroke-dasharray="3 6"/><path d="m40 70 50-25 50 25v10l-50 25-50-25Z" fill="#bdddc7"/><path d="m40 70 50 25 50-25-50-25Z" fill="#eff8f1" stroke="#a3c9af"/><path d="M90 74S61 56 61 40c0-17 21-23 29-7 8-16 29-10 29 7 0 16-29 34-29 34Z" fill="#087f4b"/><path d="m58 19 4-6m64 8 5 4M39 44h-8" stroke="#77ad8a" stroke-width="2" stroke-linecap="round"/></svg></div><h2>赞助用途</h2><ul class="support-list"><li>网站、域名与在线服务维护</li><li>网页游戏、《我的世界》地图与软件的开发和测试</li><li>音乐、视频和社区内容创作</li></ul></aside>
-        </section>
-        <section class="payment-section" id="methods" aria-labelledby="methods-title">
-            <div class="sponsor-section-heading"><h2 id="methods-title">赞助方式</h2></div>
-            <div class="sponsor-grid">
-                <article class="sponsor-card payment-option"><header class="payment-heading"><h3>支付宝</h3></header><a class="payment-frame" href="./sponsor-alipay.png" target="_blank" rel="noreferrer" aria-label="查看支付宝收款码大图"><img src="./sponsor-alipay.png" alt="FlavorStudio 支付宝收款码" width="1182" height="1478" loading="lazy"></a><a class="payment-download" href="./sponsor-alipay.png" download aria-label="保存支付宝收款码">保存收款码 <span aria-hidden="true">↓</span></a></article>
-                <article class="sponsor-card payment-option"><header class="payment-heading"><h3>微信支付</h3></header><a class="payment-frame" href="./sponsor-wechat.png" target="_blank" rel="noreferrer" aria-label="查看微信收款码大图"><img src="./sponsor-wechat.png" alt="FlavorStudio 微信收款码" width="1548" height="1705" loading="lazy"></a><a class="payment-download" href="./sponsor-wechat.png" download aria-label="保存微信收款码">保存收款码 <span aria-hidden="true">↓</span></a></article>
-                <article class="sponsor-card service-option"><div class="service-visual"><strong>黄瓜味CFS</strong><p>微信服务号</p><button class="button button-primary" id="showWechatQr" type="button" aria-haspopup="dialog" aria-controls="wechatSponsorDialog">查看服务号二维码 <span aria-hidden="true">↗</span></button></div><div class="service-copy"><h3>通过服务号赞助</h3><p>如果不方便扫收款码，也可以通过服务号获取赞助链接。</p></div></article>
-            </div>
-            <p class="voluntary-note">赞助自愿，不赞助也可以使用网站的公开内容和功能。</p>
-        </section>
-    </main>
-    <dialog class="modal" id="wechatSponsorDialog" aria-labelledby="wechat-sponsor-title"><div class="modal-card qr-card"><button class="modal-close" id="closeWechatQr" type="button" aria-label="关闭">×</button><h2 id="wechat-sponsor-title">黄瓜味CFS</h2><div class="modal-qr-frame"><img src="./wechatmp.png" alt="微信服务号「黄瓜味CFS」的二维码" width="1710" height="624"></div><p class="qr-note">微信扫码关注后，发送「赞助」获取赞助链接，发送「群」了解其他方式。</p></div></dialog>
-    <footer class="site-footer"><div class="shell footer-inner"><span>Powered By FAlphaWeb</span><span>©2026 FlavorStudio</span></div></footer>
+<body class="page-sponsor">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="返回个人主页">
+        <img src="./flavor-nav-logo.png" alt="" width="38" height="38">FlavorStudio
+      </a>
+      <nav id="links" aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a href="./studio.html">工作室</a>
+        <a href="./app.html">软件</a>
+        <a href="./game.html">游戏</a>
+        <a href="./sponsor.html" aria-current="page">赞助</a>
+      </nav>
+      <div class="utilities">
+        <button class="round theme" type="button" aria-label="切换到夜晚"><i data-icon="moon" aria-hidden="true"></i></button>
+        <a class="support" id="support-center" href="https://flavorserv.5yu.fun/" target="_blank" rel="noreferrer" aria-label="FlavorStudio客户服务中心"><i data-icon="headset" aria-hidden="true"></i><span>客户服务</span></a>
+        <button class="round menu" aria-controls="links" aria-expanded="false" aria-label="打开导航"><i data-icon="menu" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="hero funding">
+    <div class="meadow" aria-hidden="true"></div>
+    <div class="wrap donate">
+      <div class="lead">
+        <div class="thanks" aria-hidden="true">
+          <img class="thank-bud" src="./bud.svg" alt="">
+          <img class="thank-life" src="./life.svg" alt="">
+        </div>
+        <h1>赞助<span>中心</span></h1>
+        <p>谢谢你支持黄瓜味工作室。你的赞助会帮我们续上域名和服务器，也让我们能继续测试新地图、维护游戏和软件，制作音乐与视频。</p>
+        <a class="go" href="./studio.html">了解工作室 <i data-icon="right"></i></a>
+      </div>
+      <section class="ticket" id="methods" aria-label="赞助方式">
+        <div class="ways" role="group" aria-label="选择赞助方式">
+          <button type="button" aria-pressed="true" aria-controls="alipay">支付宝</button>
+          <button type="button" aria-pressed="false" aria-controls="wepay">微信支付</button>
+          <button type="button" aria-pressed="false" aria-controls="service">微信服务号</button>
+        </div>
+        <div id="alipay" class="pay">
+          <button class="pay-image" data-open="payLarge" aria-label="放大支付宝收款码"><img src="./sponsor-alipay.png" alt="支付宝收款码" width="1182" height="1478"></button>
+          <p>用支付宝扫一扫</p>
+          <a class="go" href="./sponsor-alipay.png" download><i data-icon="download"></i>保存收款码</a>
+        </div>
+        <div id="wepay" class="pay" hidden>
+          <button class="pay-image" data-open="wxLarge" aria-label="放大微信支付收款码"><img src="./sponsor-wechat.png" alt="微信支付收款码" width="1548" height="1705"></button>
+          <p>用微信扫一扫</p>
+          <a class="go" href="./sponsor-wechat.png" download><i data-icon="download"></i>保存收款码</a>
+        </div>
+        <div id="service" class="pay" hidden>
+          <img src="./flavor-nav-logo.png" alt="" width="68" height="68">
+          <h2>黄瓜味CFS</h2>
+          <p>关注微信服务号，发送「赞助」获取赞助链接。</p>
+          <button class="btn primary" data-open="wechat" id="showWechatQr">查看服务号二维码<i data-icon="expand"></i></button>
+        </div>
+        <p class="voluntary">赞助自愿，不影响你使用网站的公开功能。</p>
+      </section>
+    </div>
+  </main>
+  <dialog id="wechat" aria-labelledby="wechat-title">
+    <div class="pop wide">
+      <button class="round" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      <h2 id="wechat-title">黄瓜味CFS</h2>
+      <img src="./wechatmp.png" width="1710" height="624" alt="黄瓜味CFS 微信服务号二维码">
+      <p>微信扫码关注后，发送「赞助」获取赞助链接。发送「群」可以了解其他方式。</p>
+    </div>
+  </dialog>
+  <dialog id="payLarge" aria-labelledby="payLarge-title">
+    <div class="pop wide">
+      <button class="round" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      <h2 id="payLarge-title">支付宝收款码</h2>
+      <img class="pay-large" src="./sponsor-alipay.png" alt="支付宝收款码"><a class="go" href="./sponsor-alipay.png" download>保存收款码<i data-icon="download"></i></a>
+    </div>
+  </dialog>
+  <dialog id="wxLarge" aria-labelledby="wxLarge-title">
+    <div class="pop wide">
+      <button class="round" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      <h2 id="wxLarge-title">微信支付收款码</h2>
+      <img class="pay-large" src="./sponsor-wechat.png" alt="微信支付收款码"><a class="go" href="./sponsor-wechat.png" download>保存收款码<i data-icon="download"></i></a>
+    </div>
+  </dialog>
+  <script>
+    const methods = document.querySelectorAll('.ways button');
+    methods.forEach(button => button.onclick = () => {
+      for (const candidate of methods) {
+        const on = candidate === button;
+        candidate.setAttribute('aria-pressed',String(on));
+        document.getElementById(candidate.getAttribute('aria-controls')).hidden = !on;
+      }
+    });
+  </script>
+  <footer class="footer">
+    <div class="wrap">
+      <span>Powered By <b>FAlphaWeb</b></span>
+      <span>©2026 FlavorStudio</span>
+    </div>
+  </footer>
 </body>
 </html>

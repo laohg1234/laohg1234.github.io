@@ -1,84 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f9f6">
-    <meta name="description" content="黄瓜 LaHG 的游戏大厅：6 款经典游戏与 FlavorWebGames 4.0 的 30 款独立游戏。">
-    <title>游戏大厅 · 黄瓜 LaHG</title>
-    <link rel="icon" href="./flavor-mark.png">
-    <link rel="stylesheet" href="./site-polish.css?v=20261127-pages">
-    <link rel="stylesheet" href="./game-hub.css?v=PW3.50A-entry">
-    <script src="./site-ui.js?v=20261127-pages" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdf8">
+  <title>游戏大厅 · 黄瓜 LaHG</title>
+
+  <link rel="icon" href="./flavor-mark.png">
+  <script>try { if(localStorage.getItem('flavor-palette')==='night') document.documentElement.dataset.theme='night' } catch {}</script>
+  <link rel="stylesheet" href="./field.css">
+  <link rel="stylesheet" href="./rooms.css">
+  <script src="./field.js" defer></script>
+  <script src="./meadow.js" defer></script>
+  <script src="./pixel-tiles.js" defer></script>
 </head>
-<body class="polished-page game-hub-page">
-    <a class="skip-link" href="#main">跳到主要内容</a>
-    <header class="site-header"><div class="shell nav-inner">
-        <a class="site-brand" href="./"><span class="site-mark site-avatar" aria-hidden="true"><img src="./avatar-lahg.jpg?v=20261114" alt="" width="34" height="34"></span><span>LaHG<span class="brand-caption">个人网站</span></span></a>
-        <nav class="site-nav" aria-label="主导航"><a href="./">首页</a><a href="./studio">工作室</a><a href="./app">软件</a><a href="./game" aria-current="page">游戏</a><a href="./sponsor">赞助</a></nav>
-    </div></header>
-
-    <main id="main" class="shell arcade-main">
-        <section class="arcade-intro" aria-labelledby="page-title">
-            <div><h1 id="page-title">游戏<span>大厅</span></h1></div>
-            <div class="arcade-intro-copy"><div class="arcade-console" aria-hidden="true"><svg viewBox="0 0 380 170" fill="none"><ellipse cx="190" cy="86" rx="172" ry="62" stroke="#bdd6c5" stroke-dasharray="3 7"/><path d="M23 84h25m284 0h25M190 10v18m0 115v17" stroke="#acc9b6"/><g transform="rotate(-9 190 85)"><path d="M116 48h148l26 68c7 20-13 34-26 19l-27-28h-94l-28 28c-13 15-33 1-25-19z" fill="#c8ddce" stroke="#7aa68a"/><path d="M116 40h148l26 68c7 20-13 34-26 19l-27-28h-94l-28 28c-13 15-33 1-25-19z" fill="#edf5ee" stroke="#6f9a7b"/><path d="M131 54v31m-15-15h30" stroke="#087f4b" stroke-width="8" stroke-linecap="round"/><circle cx="252" cy="65" r="6" fill="#087f4b"/><circle cx="267" cy="80" r="6" fill="#82b694"/><circle cx="237" cy="80" r="6" fill="#bad7c1"/><path d="M180 69h9m13 0h9" stroke="#7aa68a" stroke-width="3" stroke-linecap="round"/><path d="M166 42h45" stroke="#fff" stroke-width="2"/></g><circle cx="33" cy="101" r="4" fill="#a2c6ae"/><path d="m327 30 4 7 8 2-8 3-4 7-3-7-8-3 8-2z" fill="#087f4b"/></svg></div><p>浏览器内游玩，无需安装。</p></div>
-        </section>
-
-        <a class="webgames-entry" id="newGameCenter" href="./play/" aria-labelledby="webgames-title">
-            <div class="webgames-entry-copy"><h2 id="webgames-title">FlavorWebGames 4.0</h2><p class="webgames-entry-intro">雾港守夜、山脊拉力等独立游戏。</p><span class="webgames-entry-action">浏览游戏 <span aria-hidden="true">→</span></span></div>
-            <div class="webgames-entry-art"><span class="webgames-orbit" aria-hidden="true"></span><img class="webgames-cover webgames-cover--back" src="./play/assets/covers/race-ridge-rally.webp" alt="" width="640" height="360" loading="lazy"><img class="webgames-cover webgames-cover--front" src="./play/assets/covers/arcade-siege.webp" alt="" width="640" height="360" loading="lazy"><span class="webgames-total"><strong>30</strong>款独立游戏</span></div>
+<body class="page-game">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="返回个人主页">
+        <img src="./avatar-lahg.jpg" alt="" width="38" height="38">LaHG
+      </a>
+      <nav id="links" aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a href="./studio.html">工作室</a>
+        <a href="./app.html">软件</a>
+        <a href="./game.html" aria-current="page">游戏</a>
+        <a href="./sponsor.html">赞助</a>
+      </nav>
+      <div class="utilities">
+        <button class="round theme" type="button" aria-label="切换到夜晚"><i data-icon="moon" aria-hidden="true"></i></button>
+        <a class="support" id="support-center" href="https://flavorserv.5yu.fun/" target="_blank" rel="noreferrer" aria-label="FlavorStudio客户服务中心"><i data-icon="headset" aria-hidden="true"></i><span>客户服务</span></a>
+        <button class="round menu" aria-controls="links" aria-expanded="false" aria-label="打开导航"><i data-icon="menu" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+<main id="main">
+    <section class="hero interior arcade">
+      <div class="meadow" aria-hidden="true"></div>
+      <div class="wrap duo">
+        <div class="lead">
+          <h1>游戏<span>大厅</span></h1>
+          <p>FlavorWebGames&nbsp;4.0 收录了 30 款独立游戏，包括《雾港守夜》和《山脊拉力》。</p>
+          <div class="actions">
+            <a class="btn primary" id="newGameCenter" href="./play/"><i data-icon="game"></i>进入独立游戏大厅</a>
+            <a class="go" href="#classic">玩经典游戏 <i data-icon="down"></i></a>
+          </div>
+        </div>
+        <div class="platform" aria-hidden="true">
+          <img class="island" src="./jump.svg" alt="">
+          <img class="bud" src="./bud.svg" alt="">
+          <img class="gold first" src="./coin.svg" alt=""><img class="gold second" src="./coin.svg" alt=""><img class="gold third" src="./coin.svg" alt="">
+        </div>
+      </div>
+    </section>
+    <section class="wrap level library" id="classic">
+      <div class="section-top">
+        <h2>经典游戏</h2>
+        <div class="filters" role="group" aria-label="按游戏类型筛选">
+          <button data-genre="all" aria-pressed="true">全部</button>
+          <button data-genre="puzzle" aria-pressed="false">益智</button>
+          <button data-genre="action" aria-pressed="false">动作</button>
+          <button data-genre="arcade" aria-pressed="false">休闲</button>
+        </div>
+        <span class="sr" id="gameCount" role="status">6 款游戏</span>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="./n.html" data-game-genre="action" data-arrive>
+          <figure><canvas data-tile="n" width="160" height="90" aria-hidden="true"></canvas></figure>
+          <h3>熔岩闯关<i data-icon="right"></i></h3><p>躲开机关，收集金币，闯过 10 关。</p>
         </a>
-
-        <section class="arcade-collection" id="originalCollection" aria-labelledby="original-title">
-            <div class="hub-section-heading"><div><h2 id="original-title">经典游戏</h2></div></div>
-            <div class="arcade-toolbar">
-                <div class="genre-filters" role="group" aria-label="按类型筛选游戏"><button type="button" data-genre="all" aria-pressed="true">全部游戏</button><button type="button" data-genre="puzzle" aria-pressed="false">益智</button><button type="button" data-genre="action" aria-pressed="false">动作</button><button type="button" data-genre="arcade" aria-pressed="false">休闲</button></div>
-                <p class="game-count" aria-live="polite"><span id="gameCount">6</span> 款游戏</p>
-            </div>
-
-            <div class="arcade-grid">
-                <article class="game-feature-scroll" data-game-genre="action" data-scroll-scene>
-                  <a class="game-entry game-entry--featured" href="./n.html">
-                    <figure class="entry-cover entry-cover--lava"><img src="./game/n.png" alt="熔岩闯关封面" width="960" height="540"><span class="feature-play" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="m7 4 9 6-9 6z"/></svg></span></figure>
-                    <div class="entry-copy"><h2>熔岩闯关</h2><p class="entry-description">躲开机关，收集金币，挑战 10 个关卡。</p><div class="level-marks" aria-hidden="true"><span>01</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>10</span></div><div class="entry-action"><span>开始游戏</span><span aria-hidden="true">↗</span></div></div>
-                  </a>
-                </article>
-                <a class="game-entry" href="./2048" data-game-genre="puzzle" data-reveal>
-                    <figure class="entry-cover"><img src="./game/2048.png" alt="2048 军旗版封面" width="960" height="540" loading="lazy"></figure>
-                    <div class="entry-copy"><h2>2048 军旗版</h2><p class="entry-description">合并相同军旗，升级棋子。</p><div class="entry-action"><span>开始游戏</span><span aria-hidden="true">↗</span></div></div>
-                </a>
-                <a class="game-entry" href="./b" data-game-genre="puzzle" data-reveal>
-                    <figure class="entry-cover"><img src="./game/b.png" alt="扫雷封面" width="960" height="540" loading="lazy"></figure>
-                    <div class="entry-copy"><h2>扫雷</h2><div class="entry-action"><span>开始游戏</span><span aria-hidden="true">↗</span></div></div>
-                </a>
-                <a class="game-entry" href="./d" data-game-genre="action" data-reveal>
-                    <figure class="entry-cover"><img src="./game/d.png" alt="谷歌小恐龙封面" width="960" height="540" loading="lazy"></figure>
-                    <div class="entry-copy"><h2>谷歌小恐龙</h2><p class="entry-description">按空格跳过障碍。</p><div class="entry-action"><span>开始游戏</span><span aria-hidden="true">↗</span></div></div>
-                </a>
-                <a class="game-entry" href="./surf" data-game-genre="arcade" data-reveal>
-                    <figure class="entry-cover"><img src="./game/surf.png" alt="冲浪游戏封面" width="960" height="540" loading="lazy"></figure>
-                    <div class="entry-copy"><h2>冲浪</h2><p class="entry-description">Microsoft Edge 冲浪游戏。</p><div class="entry-action"><span>开始游戏</span><span aria-hidden="true">↗</span></div></div>
-                </a>
-                <a class="game-entry" href="./plane" data-game-genre="action" data-reveal>
-                    <figure class="entry-cover"><img src="./game/plane.png" alt="3D 飞机游戏封面" width="960" height="540" loading="lazy"></figure>
-                    <div class="entry-copy"><h2>3D 飞机</h2><div class="entry-action"><span>开始游戏</span><span aria-hidden="true">↗</span></div></div>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer"><div class="shell footer-inner"><span><strong>LaHG Game Center</strong> · Powered By FAlphaWeb</span><span>©2026 FlavorStudio</span></div></footer>
-    <script>
-        (() => {
-            const filters = [...document.querySelectorAll("[data-genre]")];
-            const entries = [...document.querySelectorAll("[data-game-genre]")];
-            filters.forEach((button) => button.addEventListener("click", () => {
-                const genre = button.dataset.genre;
-                filters.forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
-                entries.forEach((entry) => { entry.hidden = genre !== "all" && entry.dataset.gameGenre !== genre; });
-                document.querySelector("#gameCount").textContent = String(entries.filter((entry) => !entry.hidden).length);
-            }));
-        })();
-    </script>
+        <a class="tile" href="./2048.html" data-game-genre="puzzle" data-arrive>
+          <figure><canvas data-tile="2048" width="160" height="90" aria-hidden="true"></canvas></figure>
+          <h3>2048 军旗版<i data-icon="right"></i></h3><p>合并相同的棋子，看看能升到哪一级。</p>
+        </a>
+        <a class="tile" href="./b.html" data-game-genre="puzzle" data-arrive>
+          <figure><canvas data-tile="b" width="160" height="90" aria-hidden="true"></canvas></figure>
+          <h3>扫雷<i data-icon="right"></i></h3><p>根据数字推理，找出所有安全格。</p>
+        </a>
+        <a class="tile" href="./d.html" data-game-genre="action" data-arrive>
+          <figure><canvas data-tile="d" width="160" height="90" aria-hidden="true"></canvas></figure>
+          <h3>谷歌小恐龙<i data-icon="right"></i></h3><p>按空格跳过障碍。</p>
+        </a>
+        <a class="tile" href="./surf.html" data-game-genre="arcade" data-arrive>
+          <figure><canvas data-tile="surf" width="160" height="90" aria-hidden="true"></canvas></figure>
+          <h3>冲浪<i data-icon="right"></i></h3><p>在 Microsoft Edge 冲浪游戏里乘风破浪。</p>
+        </a>
+        <a class="tile" href="./plane.html" data-game-genre="action" data-arrive>
+          <figure><canvas data-tile="plane" width="160" height="90" aria-hidden="true"></canvas></figure>
+          <h3>3D 飞机<i data-icon="right"></i></h3><p>穿过障碍物，尽可能飞得更远。</p>
+        </a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const filters = document.querySelectorAll('[data-genre]');
+    const games = document.querySelectorAll('[data-game-genre]');
+    for (const filter of filters) filter.onclick = () => {
+      for (const b of filters) b.setAttribute('aria-pressed',String(filter === b));
+      let n=0;
+      for (const g of games) {
+        g.hidden=filter.dataset.genre!=='all' && g.dataset.gameGenre!==filter.dataset.genre;
+        if(!g.hidden) n++;
+      }
+      document.querySelector('#gameCount').textContent=n+' 款游戏';
+    };
+  </script>
+  <footer class="footer">
+    <div class="wrap">
+      <span>Powered By <b>FAlphaWeb</b></span>
+      <span>©2026 FlavorStudio</span>
+    </div>
+  </footer>
 </body>
 </html>

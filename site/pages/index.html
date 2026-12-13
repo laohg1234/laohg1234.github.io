@@ -1,136 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f9f6">
-    <meta name="keywords" content="瓜瓜, 个人网站, 黄瓜LaHG">
-    <meta name="description" content="黄瓜 LaHG 的个人主页，收录《物资乱斗》地图、原创组件、网页工具和小游戏。">
-    <meta name="author" content="LaHG">
-    <title>黄瓜LaHG · 个人主页</title>
-    <script src="./browser-handoff.js?v=1" data-page="home"></script>
-    <link rel="icon" href="./flavor-mark.png">
-    <link rel="stylesheet" href="./site-polish.css?v=20261127-pages">
-    <link rel="stylesheet" href="./home.css?v=20261127">
-    <link rel="preload" as="image" href="./avatar-lahg.jpg?v=20261114">
-    <script src="./site-ui.js?v=20261127-pages" defer></script>
-    <script src="./home.js?v=20261127" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdf8">
+  <title>黄瓜 LaHG · 个人主页</title>
+  <script src="./browser-handoff.js" data-page="home"></script>
+  <link rel="icon" href="./flavor-mark.png">
+  <script>try { if(localStorage.getItem('flavor-palette')==='night') document.documentElement.dataset.theme='night' } catch {}</script>
+  <link rel="stylesheet" href="./field.css">
+  <link rel="stylesheet" href="./pocket.css">
+  <script src="./field.js" defer></script>
+  <script src="./meadow.js" defer></script>
+  <script src="./pocket.js" defer></script>
 </head>
-<body class="polished-page home-page">
-    <a class="skip-link" href="#main">跳到主要内容</a>
-    <header class="site-header">
-        <div class="shell nav-inner">
-            <a class="site-brand" href="./" aria-label="黄瓜 LaHG 的个人主页"><span class="site-mark site-avatar" aria-hidden="true"><img src="./avatar-lahg.jpg?v=20261114" alt="" width="34" height="34"></span><span>LaHG</span></a>
-            <nav class="site-nav" aria-label="主导航">
-                <a href="./" aria-current="page">首页</a><a href="./studio">工作室</a><a href="./app">软件</a><a href="./game">游戏</a><a href="./sponsor">赞助</a>
-            </nav>
+<body class="page-index">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="返回个人主页">
+        <img src="./avatar-lahg.jpg" alt="" width="38" height="38">LaHG
+      </a>
+      <nav id="links" aria-label="主导航">
+        <a href="./index.html" aria-current="page">首页</a>
+        <a href="./studio.html">工作室</a>
+        <a href="./app.html">软件</a>
+        <a href="./game.html">游戏</a>
+        <a href="./sponsor.html">赞助</a>
+      </nav>
+      <div class="utilities">
+        <button class="round theme" type="button" aria-label="切换到夜晚"><i data-icon="moon" aria-hidden="true"></i></button>
+        <a class="support" id="support-center" href="https://flavorserv.5yu.fun/" target="_blank" rel="noreferrer" aria-label="FlavorStudio客户服务中心"><i data-icon="headset" aria-hidden="true"></i><span>客户服务</span></a>
+        <button class="round menu" aria-controls="links" aria-expanded="false" aria-label="打开导航"><i data-icon="menu" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+<main id="main">
+    <section class="hero welcome">
+      <div class="meadow" aria-hidden="true"></div>
+      <div class="wrap welcome-in">
+        <div class="intro">
+          <h1><span class="hello"><span id="greeting" dir="auto">Hallo!</span><svg aria-hidden="true" viewBox="0 0 52 50"><path fill="currentColor" d="M13 13h6v9h4v4h8v6h-8v4h-4v9h-6v-9H9v-4H1v-6h8v-4h4zM36 0h5v7h7v5h-7v7h-5v-7h-7V7h7zM39 34h6v6h-6z"/></svg></span>
+          <span class="name">我是黄瓜 <em>LaHG<svg viewBox="0 0 210 18" aria-hidden="true"><path fill="currentColor" d="M3 9Q93-5 203 6q14 6-2 7Q94 7 6 16q-10 0-3-7"/></svg></em></span></h1>
+          <p>我做《我的世界》地图，也写网页工具。</p>
+          <div class="actions">
+            <a class="btn primary" href="#about">开始探索 <i data-icon="down"></i></a>
+            <a class="btn" href="https://space.bilibili.com/523088903" target="_blank" rel="noreferrer"><i data-icon="bili"></i>去 B 站看看</a>
+          </div>
         </div>
-    </header>
-
-    <main id="main" class="shell">
-        <section class="home-hero" aria-labelledby="hero-title">
-            <div class="hero-copy">
-                <h1 id="hero-title"><span id="greeting" dir="auto">Hallo!</span><span class="accent">我是黄瓜LaHG。</span></h1>
-                <p class="intro">我做《我的世界》地图，也写网页工具。</p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="#about">了解我 <span aria-hidden="true">↓</span></a>
-                    <a class="button button-secondary" href="https://space.bilibili.com/523088903" target="_blank" rel="noreferrer">看 B 站视频 <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="hero-notes"><a href="#projects">浏览项目目录 <span aria-hidden="true">↓</span></a></div>
+        <div class="scene">
+          <span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span>
+          <img class="life" src="./life.svg" alt="">
+          <img class="coin" src="./coin.svg" alt="">
+          <div class="handheld" role="group" aria-label="掌机相册">
+            <div class="bezel">
+              <button class="monitor" type="button" aria-label="放大相册图片" data-open="photoView"><img id="photo" src="./avatar-lahg.jpg" alt="黄瓜 LaHG 的头像" width="1280" height="1280" fetchpriority="high"></button>
+              <span class="engraving">LaHG</span>
             </div>
-            <figure class="portrait-figure">
-                <img class="portrait-image" src="./avatar-lahg.jpg?v=20261114" alt="黄瓜 LaHG 的头像" width="1280" height="1280" fetchpriority="high">
-                <figcaption>
-                    <span><strong>黄瓜 LaHG</strong></span>
-                    <a class="portrait-studio" href="./studio">黄瓜味工作室 <span aria-hidden="true">↗</span></a>
-                </figcaption>
-            </figure>
-        </section>
-
-        <a class="support-entry" id="support-center" href="https://flavorserv.5yu.fun/">
-            <svg class="support-entry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3m0 3v1a4 4 0 0 1-4 4h-4"/><rect x="3" y="11" width="4" height="7" rx="2"/><rect x="17" y="11" width="4" height="7" rx="2"/></svg>
-            <span class="support-entry-text"><strong>FlavorStudio客户服务中心</strong><small>玩家举报、反馈与申诉、社区申请、进度查询</small></span>
-            <span class="support-entry-arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <div class="site-notice">
-            <a class="notice-link" href="#wuzi">《物资乱斗》主页补给 <span aria-hidden="true">↓</span></a>
-            <div class="version-query">
-                <p id="versionStatus" class="version-status" role="status"><span id="versionLabel"></span> <strong id="versionValue"></strong></p>
-                <button id="versionButton" class="version-button" type="button">查询版本</button>
+            <div class="controller">
+              <button class="pad" aria-label="下一张图片" title="下一张图片"><span></span></button>
+              <div class="ab">
+                <button id="padB" title="上一张图片" aria-label="上一张图片">B</button>
+                <button id="padA" title="查看大图" aria-label="查看大图" data-open="photoView">A</button>
+              </div>
             </div>
+            <span class="speaker" aria-hidden="true"></span>
+            <span class="bars" aria-hidden="true"></span>
+          </div>
+          <img class="friend" src="./bud.svg" alt="">
         </div>
-
-        <section class="about-intro" id="about" aria-labelledby="about-title" data-reveal>
-            <div><h2 id="about-title">关于我</h2></div>
-            <div class="about-intro-copy"><p>我在《我的世界》中国版做地图。原版功能不够用时，我会写自己的组件，把地图里的规则做出来。</p></div>
-        </section>
-
-        <section class="map-story" id="wuzi" data-scroll-scene aria-labelledby="wuzi-title">
-            <div class="map-pin">
-                <div class="map-story-copy"><p class="section-index">《我的世界》原创地图</p><h2 id="wuzi-title"><span>物资乱斗</span></h2><p class="map-summary">搜集物资、和其他玩家交战，再带着战利品撤离。探索途中还有分阶段任务。</p><p class="map-original">地图的大部分功能由我写的组件实现。</p><a class="text-link" href="./studio">认识 FlavorSERV 地图组 <span aria-hidden="true">↗</span></a><div class="map-phases" aria-label="核心玩法"><span data-map-phase="0" aria-current="step">搜集</span><i></i><span data-map-phase="1">交战</span><i></i><span data-map-phase="2">撤离</span></div></div>
-                <div class="map-system-stage">
-                    <svg class="map-world" viewBox="0 0 640 480" fill="none" role="img" aria-label="物资乱斗原创组件的方块世界示意"><defs><pattern id="world-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#719c7c" stroke-opacity=".18"/></pattern><linearGradient id="world-top" x1="100" y1="80" x2="500" y2="350"><stop stop-color="#d3e6b6"/><stop offset="1" stop-color="#80b994"/></linearGradient></defs><ellipse cx="320" cy="350" rx="250" ry="75" stroke="#acd3b8" stroke-opacity=".2"/><ellipse cx="320" cy="350" rx="280" ry="96" stroke="#acd3b8" stroke-opacity=".1"/><path d="m70 260 250-145 250 145-250 145L70 260Z" fill="#18392b"/><path d="m70 238 250-145 250 145-250 145L70 238Z" fill="url(#world-top)"/><path d="m70 238 250 145v22L70 260v-22Z" fill="#4c785c"/><path d="m570 238-250 145v22l250-145v-22Z" fill="#315a43"/><g transform="matrix(.866 .5 -.866 .5 320 93)"><path d="M0 0h289v289H0z" fill="url(#world-grid)"/><path d="M40 220H120V90h100" stroke="#eff8dd" stroke-width="14" stroke-linecap="square"/><path d="M40 220H120V90h100" stroke="#5d9b78" stroke-width="1" stroke-dasharray="4 7"/></g><g class="world-crate"><path d="m125 232 41-24 41 24-41 24-41-24Z" fill="#e4c279"/><path d="m125 232 41 24v47l-41-24v-47Z" fill="#ac8246"/><path d="m207 232-41 24v47l41-24v-47Z" fill="#896938"/><path d="m137 239 29 17 28-17m-28 17v36" stroke="#f1d99f" stroke-width="3"/></g><g class="world-tower"><path d="m365 201 53-30 53 30-53 31-53-31Z" fill="#e1f2ce"/><path d="m365 201 53 31v80l-53-30v-81Z" fill="#7db98c"/><path d="m471 201-53 31v80l53-30v-81Z" fill="#4c8b69"/><path d="m379 177 39-23 39 23-39 23-39-23Z" fill="#b5e0b3"/><path d="m379 177 39 23v32l-39-23v-32Z" fill="#75b883"/><path d="m457 177-39 23v32l39-23v-32Z" fill="#48845b"/><path d="m403 170 15-9 15 9-15 9-15-9Z" fill="#ecf7c4"/></g><g class="world-beacon"><path d="m269 261 34-20 34 20-34 20-34-20Z" fill="#def6d6"/><path d="m269 261 34 20v37l-34-20v-37Z" fill="#6da985"/><path d="m337 261-34 20v37l34-20v-37Z" fill="#3f785c"/><path d="M303 241v-70" stroke="#dcffc6" stroke-width="3" stroke-dasharray="5 7"/><path d="m287 172 16-9 16 9-16 10-16-10Z" fill="#d4f7b5"/><circle cx="303" cy="172" r="30" stroke="#d4f7b5" stroke-opacity=".3"/></g><path d="M85 100h22m-11-11v22m440 223h22m-11-11v22" stroke="#9ac6a4" stroke-opacity=".5"/><circle cx="535" cy="118" r="3" fill="#bedbb1"/><path d="M512 118h46m-23-23v46" stroke="#9ac6a4" stroke-opacity=".4"/></svg>
-                    <button class="map-logo" id="wuziEggTrigger" type="button" aria-label="查看《物资乱斗》兑换码" aria-haspopup="dialog" aria-controls="wuziRedeemDialog"><img src="./assets/about/wuzi-logo.png" alt="" width="1000" height="350" loading="lazy"><span class="map-logo-clue" id="wuziEggHint">查看兑换码 <span aria-hidden="true">↗</span></span></button>
-                    <figure class="map-scene-shot"><img src="./assets/about/wuzi-map.webp" alt="《物资乱斗》沙海赛幕宣传图" width="1920" height="1010" loading="lazy"><figcaption>ARCHIVE26 · 沙海</figcaption></figure>
-                    <div class="system-node system-node-command"><img src="./assets/about/command-tool-icon.webp" alt="" width="48" height="48"><span>命令工具</span></div><div class="system-node system-node-crafting"><img src="./assets/about/craft-whitelist-icon.webp" alt="" width="48" height="48"><span>合成白名单</span></div><div class="system-node system-node-effects"><img src="./assets/about/invisibility-glow-icon.webp" alt="" width="48" height="48"><span>完全隐身 &amp; 发光效果</span></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="component-section" aria-labelledby="component-title" data-reveal>
-            <div class="component-heading"><h2 id="component-title">原创组件</h2></div>
-            <div class="component-catalog">
-                <article><div class="component-cover"><img src="./assets/about/command-tool.png" alt="" width="1080" height="1080" loading="lazy"></div><div><h3>命令工具</h3><p>为地图编排和执行命令。</p></div></article>
-                <article><div class="component-cover"><img src="./assets/about/craft-whitelist.png" alt="" width="1080" height="1080" loading="lazy"></div><div><h3>合成白名单</h3><p>只有名单里的配方可以合成。</p></div></article>
-                <article><div class="component-cover"><img src="./assets/about/invisibility-glow.png" alt="" width="1080" height="1080" loading="lazy"></div><div><h3>完全隐身 &amp; 发光效果</h3></div></article>
-            </div>
-        </section>
-
-        <section class="ac-section" aria-labelledby="ac-title" data-reveal><div class="ac-emblem" aria-hidden="true"><svg viewBox="0 0 180 180" fill="none"><circle cx="90" cy="90" r="76" stroke="currentColor" stroke-opacity=".2"/><path d="m90 27 50 18v39c0 35-28 59-50 68-22-9-50-33-50-68V45l50-18Z" fill="#e6f4e5" stroke="currentColor"/><path d="m67 88 15 16 32-34" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 90h23m114 0h23M90 10v12m0 136v12" stroke="currentColor"/></svg></div><div><h2 id="ac-title">FlavorAC</h2><p>我为《我的世界》中国版本地联机开发的反作弊工具。</p></div></section>
-
-        <section class="personal-interests" aria-labelledby="interests-title" data-reveal><div class="interest-record" aria-hidden="true"><div class="vinyl-disc"><span>FLAVOR<br>SOUND</span></div></div><div class="interests-copy"><h2 id="interests-title">兴趣爱好</h2><p>平时喜欢二次元、音游和音乐。</p></div><div class="playing-list"><p>常玩的游戏</p><span>我的世界</span><span>三角洲行动</span><span>无畏契约</span><span>舞萌 DX</span></div></section>
-
-        <section class="selected-work" aria-labelledby="selected-title" data-reveal>
-            <a class="selected-project" href="./flaudioviz/" aria-label="打开 FLAudioViz 音频可视化制作工具">
-                <div class="project-preview"><img src="./flaudioviz/assets/tutorial-overview-zh.webp" alt="FLAudioViz 编辑器界面" width="1500" height="900" loading="lazy"></div>
-                <div class="selected-copy"><h2 id="selected-title">FLAudioViz<span class="selected-dot" aria-hidden="true">.</span></h2><p>用音乐制作可视化画面，还能配上歌词。</p><span class="project-link">打开 FLAudioViz <span aria-hidden="true">↗</span></span></div>
-            </a>
-        </section>
-
-        <section id="projects" class="project-directory" aria-labelledby="projects-title">
-            <div class="directory-heading"><h2 id="projects-title">项目目录</h2><label class="project-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="project-search-label">搜索</span><input id="projectSearch" type="search" aria-label="搜索项目目录" placeholder="例如 FLAudioViz" autocomplete="off"></label></div>
-            <div class="directory-toolbar"><div class="directory-filters" role="group" aria-label="筛选项目目录"><button type="button" data-project-filter="all" aria-pressed="true">全部</button><button type="button" data-project-filter="play" aria-pressed="false">游戏与彩蛋</button><button type="button" data-project-filter="tool" aria-pressed="false">软件与工具</button><button type="button" data-project-filter="about" aria-pressed="false">工作室与动态</button></div><span id="projectCount" class="project-count" role="status"></span></div>
-
-            <div class="directory-grid">
-                <a class="directory-item" href="./game" data-project-category="play"><div><h3>游戏大厅</h3><p>6 款经典游戏和 FlavorWebGames 4.0 的 30 款独立游戏。</p></div><span class="entry-arrow" aria-hidden="true">↗</span></a>
-                <a class="directory-item" href="./dmg" data-project-category="play"><div><h3>毒蘑菇测试</h3><p>对设备性能要求较高，不建议低配置设备打开。</p></div><span class="entry-arrow" aria-hidden="true">↗</span></a>
-                <a class="directory-item" href="./studio" data-project-category="about" data-project-keywords="FlavorStudio FlavorSERV"><div><h3>黄瓜味工作室</h3></div><span class="entry-arrow" aria-hidden="true">↗</span></a>
-                <a class="directory-item" href="./sponsor" data-project-category="about"><div><h3>赞助中心</h3></div><span class="entry-arrow" aria-hidden="true">↗</span></a>
-                <a class="directory-item" href="https://laohg1234.lanzoub.com/b047qu57a" target="_blank" rel="noreferrer" data-project-category="tool"><div><h3>软件下载</h3><p>蓝奏云访问密码：laohg1234</p></div><span class="entry-arrow" aria-hidden="true">↗</span></a>
-                <a class="directory-item" href="./app" data-project-category="tool" data-project-keywords="其他软件 laohgdows TurboWarp Scratch"><div><h3>软件与工具</h3><p>早期软件和 Scratch 项目。</p></div><span class="entry-arrow" aria-hidden="true">↗</span></a>
-                <a class="directory-item" href="./flaudioviz/" data-project-category="tool"><div><h3>FLAudioViz</h3><p>音频可视化工具。</p></div><span class="entry-arrow" aria-hidden="true">↗</span></a>
-                <a class="directory-item" href="https://space.bilibili.com/523088903" target="_blank" rel="noreferrer" data-project-category="about" data-project-keywords="Bilibili 视频 动态"><div><h3>B 站主页</h3></div><span class="entry-arrow" aria-hidden="true">↗</span></a>
-                <a class="directory-item" href="./cookies" data-project-category="play" data-project-keywords="cookies 彩蛋"><div><h3>神秘小网站</h3></div><span class="entry-arrow" aria-hidden="true">↗</span></a>
-                <a class="directory-item" href="./eatkun" data-project-category="play"><div><h3>暴打坤坤</h3></div><span class="entry-arrow" aria-hidden="true">↗</span></a>
-            </div>
-            <p class="directory-empty" id="projectEmpty" hidden>没有找到匹配的项目。试试其他关键词。</p>
-        </section>
-
-    </main>
-
-    <dialog class="modal wuzi-redeem-dialog" id="wuziRedeemDialog" aria-labelledby="wuziRedeemTitle" aria-describedby="wuziRedeemIntro">
-        <div class="modal-card">
-            <button class="modal-close" id="closeWuziRedeem" type="button" aria-label="关闭兑换码弹窗">×</button>
-            <h2 id="wuziRedeemTitle">物资乱斗主页兑换码</h2>
-            <p class="modal-intro" id="wuziRedeemIntro">在游戏的「兑换中心」选择「使用兑换码」，粘贴兑换码领取补给。</p>
-            <label class="redeem-code-label" for="wuziRedeemCode">兑换码</label>
-            <input class="redeem-code" id="wuziRedeemCode" value="FSRB-0B88-CDT7" readonly spellcheck="false">
-            <div class="redeem-actions"><button class="button button-primary" id="copyWuziRedeem" type="button" autofocus>复制兑换码</button><button class="button button-secondary" id="dismissWuziRedeem" type="button">关闭</button></div>
-            <p class="redeem-copy-status" id="wuziRedeemStatus" role="status"></p>
+      </div>
+    </section>
+    <section class="level wrap" id="about">
+      <div class="section-top">
+        <h2>精选作品</h2>
+        <a class="go" href="#projects">项目目录 <i data-icon="down"></i></a>
+      </div>
+      <div class="features">
+        <article class="feature wuzi" id="wuzi" data-arrive>
+          <div class="map-art">
+            <img class="map-shot" src="./assets/about/wuzi-map.webp" alt="《物资乱斗》沙海赛幕">
+            <button type="button" class="prize" data-open="redeem" id="wuziEggTrigger"><i data-icon="gift"></i>领取主页补给</button>
+          </div>
+          <div class="caption">
+            <h3>物资乱斗</h3>
+            <p>我做的《我的世界》搜打撤地图。带上搜到的物资，完成任务，赶在对手前撤离。</p>
+            <a href="#components" class="go">看看我是怎么做的 <i data-icon="down"></i></a>
+          </div>
+        </article>
+        <article class="feature audio" data-arrive>
+          <a class="audio-art" href="./flaudioviz/" aria-label="打开 FLAudioViz"><img src="./flaudioviz/assets/tutorial-overview-zh.webp" alt="FLAudioViz 音频可视化编辑器"></a>
+          <div class="caption">
+            <h3>FLAudioViz</h3>
+            <p>给喜欢的歌配上动态频谱和歌词，在浏览器里预览。</p>
+            <a class="go" href="./flaudioviz/">打开编辑器 <i data-icon="up"></i></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="workshop" id="components">
+      <div class="wrap bio">
+        <div>
+          <h2>关于我</h2>
+          <p>我在黄瓜味工作室做地图。《物资乱斗》里的大部分功能都是我自己写的组件，哪些配方能用、什么时候让玩家隐身，我都可以直接在地图里调整。</p>
+          <p>我还做了 <b>FlavorAC</b>，用在《我的世界》中国版的本地联机里，帮大家防作弊。</p>
+          <p>平时喜欢二次元、音乐和音游。除了《我的世界》，也常玩三角洲行动、无畏契约和舞萌 DX。</p>
+          <a class="go" href="./studio.html">认识黄瓜味工作室 <i data-icon="right"></i></a>
         </div>
-    </dialog>
-
-    <footer><div class="shell footer-inner"><span><strong>黄瓜 LaHG</strong> · Powered By FAlphaWeb</span><span>©2026 FlavorStudio</span></div></footer>
+        <div class="mods">
+          <h3>《物资乱斗》原创组件</h3>
+          <div><img src="./assets/about/command-tool-icon.webp" alt=""><strong>命令工具</strong><p>编排和执行地图命令</p></div>
+          <div><img src="./assets/about/craft-whitelist-icon.webp" alt=""><strong>合成白名单</strong><p>限制可合成的物品</p></div>
+          <div><img src="./assets/about/invisibility-glow-icon.webp" alt=""><strong>完全隐身 &amp; 发光效果</strong><p>控制玩家在场上的可见状态</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="level wrap" id="projects">
+      <div class="section-top">
+        <h2>项目目录</h2>
+        <label class="search"><i data-icon="search"></i><input id="projectSearch" type="search" aria-label="搜索项目" placeholder="搜索项目"></label>
+      </div>
+      <div class="filter-row">
+        <div class="filters" role="group" aria-label="项目类别">
+          <button data-filter="all" aria-pressed="true">全部</button>
+          <button data-filter="play" aria-pressed="false">游戏与彩蛋</button>
+          <button data-filter="tool" aria-pressed="false">软件与工具</button>
+          <button data-filter="about" aria-pressed="false">工作室与动态</button>
+        </div>
+        <span id="projectCount" role="status"></span>
+      </div>
+      <div class="items">
+        <a class="item" href="./game.html" data-category="play"><i data-icon="game"></i><span><b>游戏大厅</b><small>6 款经典游戏与独立游戏大厅</small></span><i data-icon="up"></i></a>
+        <a class="item" href="./flaudioviz/" data-category="tool"><i data-icon="music"></i><span><b>FLAudioViz</b><small>音频可视化工具</small></span><i data-icon="up"></i></a>
+        <a class="item" href="./studio.html" data-category="about"><i data-icon="cube"></i><span><b>黄瓜味工作室</b><small>FlavorStudio 和 FlavorSERV 地图组</small></span><i data-icon="up"></i></a>
+        <a class="item" href="./sponsor.html" data-category="about"><i data-icon="heart"></i><span><b>赞助中心</b><small>支持工作室的创作</small></span><i data-icon="up"></i></a>
+        <a class="item" href="https://laohg1234.lanzoub.com/b047qu57a" data-category="tool" target="_blank" rel="noreferrer"><i data-icon="folder"></i><span><b>软件下载</b><small>蓝奏云访问密码为 laohg1234</small></span><i data-icon="up"></i></a>
+        <a class="item" href="./app.html" data-category="tool"><i data-icon="code"></i><span><b>软件与工具</b><small>laohgdows 10 和 TurboWarp</small></span><i data-icon="up"></i></a>
+        <a class="item" href="https://space.bilibili.com/523088903" data-category="about" target="_blank" rel="noreferrer"><i data-icon="bili"></i><span><b>B 站主页</b><small>视频与动态</small></span><i data-icon="up"></i></a>
+        <a class="item" href="./cookies.html" data-category="play"><i data-icon="spark"></i><span><b>神秘小网站</b><small>彩蛋</small></span><i data-icon="up"></i></a>
+        <a class="item" href="./eatkun.html" data-category="play"><i data-icon="game"></i><span><b>暴打坤坤</b><small>节奏小游戏</small></span><i data-icon="up"></i></a>
+        <a class="item" href="./dmg.html" data-category="play"><i data-icon="monitor"></i><span><b>毒蘑菇测试</b><small>对设备性能要求较高</small></span><i data-icon="up"></i></a>
+      </div>
+      <div class="empty" hidden><p>没找到匹配的项目</p><button class="go" id="reset">清除筛选</button></div>
+      <div class="last-row">
+        <a class="go" href="https://flavorserv.5yu.fun/" target="_blank" rel="noreferrer"><i data-icon="headset"></i> FlavorStudio 客户服务中心 <i data-icon="up"></i></a>
+        <div class="version"><output id="versionValue"></output><button class="go" id="versionButton">查询版本</button></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="redeem" aria-labelledby="redeem-title">
+    <div class="pop">
+      <button class="round" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      <h2 id="redeem-title">物资乱斗主页兑换码</h2>
+      <p>在游戏的「兑换中心」选择「使用兑换码」，粘贴兑换码后领取补给。</p>
+      <code>FSRB-0B88-CDT7</code>
+      <button class="btn primary" data-copy="FSRB-0B88-CDT7"><i data-icon="copy"></i>复制兑换码</button>
+      <span role="status"></span>
+    </div>
+  </dialog>
+  <dialog id="photoView" aria-labelledby="photoView-title">
+    <div class="pop wide">
+      <button class="round" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      <h2 id="photoView-title">黄瓜 LaHG</h2>
+      <img id="bigPhoto" src="./avatar-lahg.jpg" alt="黄瓜 LaHG 的头像">
+      <div class="actions"><button class="go" id="prev"><i data-icon="left"></i>上一张</button><button class="go" id="next">下一张<i data-icon="right"></i></button></div>
+    </div>
+  </dialog>
+  <footer class="footer">
+    <div class="wrap">
+      <span>Powered By <b>FAlphaWeb</b></span>
+      <span>©2026 FlavorStudio</span>
+    </div>
+  </footer>
 </body>
 </html>
